@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0b">
+<title>Свет Наука — тюнинг и ремонт фар в Щёлково</title>
+<meta name="description" content="Мастерская автосвета в Щёлково: би-лед линзы, замена ксенона на LED, замена стёкол, ремонт и полировка фар. 4,9 на Яндекс Картах, 93 оценки. Ежедневно 10–19.">
+<meta property="og:title" content="Свет Наука — тюнинг и ремонт фар в Щёлково">
+<meta property="og:description" content="Если плохо светят фары, это к нам. Би-лед линзы, замена ксенона на LED, ремонт и полировка фар. 4,9 на Яндекс Картах.">
+<meta property="og:image" content="https://svetnauka.github.io/img/hero.jpg">
+<meta property="og:url" content="https://svetnauka.github.io/">
+<link rel="canonical" href="https://svetnauka.github.io/">
+<link rel="icon" href="img/logo.png">
+<!--
+  Сайт «Свет Наука» (лид 276), черновик 19.11.2026.
+  Всё, что меняется под студию: блок НАСТРОЙКИ в начале <script> (контакты, цены, часы).
+  ЦЕНЫ: от владельца 20.11 (линзы от 38 000, полировка от 3 000, бронеплёнка от 8 000). Остальное «по фото».
+  Цвет: синий с картинки первого экрана (её клиент уже видел), жёлтый из логотипа на звёздах и лучах.
+-->
+<style>
+/* Шрифты лежат рядом в fonts/ (github.io и Google Fonts в РФ открываются с перебоями) */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/inter-tight-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ===== ТОКЕНЫ: перекраска здесь ===== */
+:root{
+  --bg:#0a0a0b; --bg2:#111113; --card:#151517; --ink:#f4f4f2; --dim:#a2a29e; --line:rgba(255,255,255,.12);
+  --acc:#4ea3ff;           /* синий с первого экрана */
+  --accInk:#fff;
+  --accSoft:rgba(78,163,255,.14);
+  --sun:#ffd23f;           /* жёлтый из логотипа: звёзды, лучи */
+  --glow-rgb:120,185,255; --glow-tint:200,225,255; --shd-rgb:70,140,255; --glow-speed:6s;
+  --d:"Inter Tight","Inter",system-ui,sans-serif; --b:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:max(20px,env(safe-area-inset-left,0px)); --r:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+section{padding:100px 0;scroll-margin-top:70px}
+h2{font:900 clamp(30px,4.4vw,56px)/1.08 var(--d);text-transform:uppercase;letter-spacing:-.02em;margin:14px 0;text-wrap:balance}
+h2 em{font-style:normal;color:var(--acc)}
+.num{display:flex;align-items:center;gap:12px;font:600 12px var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.num:before{content:"";width:34px;height:1px;background:var(--acc)}
+.sub{color:var(--dim);font-size:17px;max-width:640px}
+.alt{background:rgba(17,17,19,.35)}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 26px;font:700 15px var(--b);white-space:nowrap;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.acc{background:var(--acc);color:var(--accInk);box-shadow:0 14px 40px -14px var(--acc)}
+.btn.acc:hover{box-shadow:0 18px 50px -12px var(--acc)}
+.btn.gh{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn.wh{background:var(--ink);color:#0b0b0b}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+
+/* ===== ШАПКА ===== */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font:800 22px var(--d);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.logo img{width:46px;height:46px;border-radius:12px;background:#fff}
+.top nav{display:flex;gap:34px;font:500 15px var(--b);color:var(--dim)}
+.top nav a:hover{color:var(--ink)}
+.top .r{display:flex;align-items:center;gap:24px;font:600 16px var(--b)}
+.top .r .btn{padding:14px 30px;font-size:16px}
+@media (max-width:1080px){.top nav{display:none}}
+@media (max-width:640px){.top .wrap{height:64px}.logo{font-size:17px;gap:10px}.logo img{width:38px;height:38px;border-radius:10px}.top .r .ph{display:none}.top .r .btn{padding:11px 18px;font-size:14px}}
+
+/* ===== 1. ПЕРВЫЙ ЭКРАН (как на картинке, которую видел владелец) ===== */
+.hero{position:relative;padding:44px 0 0;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(55% 60% at 78% 55%,rgba(78,163,255,.16),transparent 70%),radial-gradient(40% 50% at 0% 0%,rgba(255,255,255,.05),transparent 60%);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.06;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-g{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;min-height:min(900px,calc(100svh - 84px - 70px))}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 18px 8px 10px;font:500 15px var(--b);color:#dcdcd8}
+.pill .st{background:var(--sun);color:#111;border-radius:999px;padding:2px 10px;font:800 14px var(--b)}
+.hero h1{font:900 clamp(40px,5vw,82px)/.95 var(--d);letter-spacing:-.045em;margin:26px 0 22px;text-transform:uppercase}
+.hero-t{min-width:0}
+.hero h1 span,.hero h1 em{display:block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:19px;line-height:1.6;color:var(--dim);max-width:560px}
+/* калькулятор в первом экране */
+.calc{margin-top:28px;max-width:600px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-radius:26px;padding:22px 24px}
+.calc h3{font:600 15px var(--b);color:#e9e9e6;display:flex;justify-content:space-between;gap:12px}
+.calc h3 small{color:var(--dim);font-weight:500;white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}
+.seg button{border:1px solid var(--line);background:none;border-radius:14px;padding:11px 8px;font:600 14px var(--b);color:#cfcfcb;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.seg button.on{border-color:var(--acc);color:var(--ink);background:var(--accSoft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 15px;font:500 14px var(--b);color:#cfcfcb;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chips button.on{background:var(--ink);color:#0b0b0b;border-color:var(--ink);font-weight:600}
+.tot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.tot b{display:block;font:800 32px/1.05 var(--d);letter-spacing:-.03em;white-space:nowrap}
+.tot small{display:block;color:var(--dim);font-size:13px;margin-top:6px;max-width:260px;line-height:1.45}
+.tot>div{flex:1 1 240px;min-width:0}
+.tot b i{display:block;font:600 14px/1.3 var(--b);color:var(--acc);font-style:normal;letter-spacing:0;margin-top:6px;white-space:normal}
+.tot .btn{padding:17px 26px;font-size:16px;margin-left:auto}
+.trust{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;color:var(--dim);font:500 15px var(--b)}
+.trust span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:9px;vertical-align:0}
+/* фото справа */
+.vis{position:relative;height:min(780px,calc(100svh - 84px - 110px));min-height:560px}
+.vis .ph{position:absolute;inset:0 0 0 40px;border-radius:30px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.1)}
+.vis .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:saturate(1.05) contrast(1.05);animation:carin 1.8s var(--ease) both}
+.vis .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72) 100%)}
+.tag{position:absolute;top:22px;left:66px;z-index:2;font:600 12.5px var(--b);letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px}
+.tag i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:9px;vertical-align:1px}
+.thumbs{position:absolute;left:0;top:30%;z-index:3;display:grid;gap:12px}
+.thumbs button{display:block;width:clamp(96px,9vw,150px);height:clamp(96px,9vw,150px);border-radius:20px;overflow:hidden;border:3px solid var(--bg);box-shadow:0 20px 40px -10px rgba(0,0,0,.8);padding:0;cursor:zoom-in;background:#111;transition:transform .3s var(--ease)}
+.thumbs button:hover{transform:scale(1.04)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.quote{position:absolute;left:66px;right:28px;bottom:28px;z-index:2;background:rgba(14,14,16,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px 26px}
+.quote .s{color:var(--sun);letter-spacing:3px;font-size:15px}
+.quote p{font:500 17px/1.5 var(--b);margin:8px 0 10px}
+.quote small{color:var(--dim);font-size:13.5px}
+/* бегущая строка */
+.mq{position:relative;z-index:2;margin-top:44px;border-top:1px solid var(--line);overflow:hidden}
+.mq-in{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq-in span{display:flex;align-items:center;gap:52px;padding:22px 26px;font:800 26px var(--d);letter-spacing:-.01em;text-transform:uppercase;color:#d6d6d2;white-space:nowrap}
+.mq-in i{font-style:normal;color:var(--acc);font-size:20px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.off .mq-in{animation-play-state:paused}
+@keyframes up{from{opacity:0;transform:translate3d(0,24px,0)}}
+@keyframes carin{from{opacity:0;transform:scale(1.06)}}
+.hero-t>*{animation:up .9s var(--ease) both}
+.hero-t>:nth-child(2){animation-delay:.08s}.hero-t>:nth-child(3){animation-delay:.16s}.hero-t>:nth-child(4){animation-delay:.24s}.hero-t>:nth-child(5){animation-delay:.32s}
+@media (max-width:1080px){
+  .hero-g{grid-template-columns:1fr;gap:40px;min-height:0}
+  .vis{height:auto;min-height:0;aspect-ratio:4/4.2;max-width:720px;width:100%}
+}
+@media (max-width:640px){
+  .hero{padding-top:26px}
+  .hero h1{font-size:clamp(28px,9.4vw,48px);margin:18px 0 14px}
+  .pill{font-size:13px;padding:6px 14px 6px 7px}.pill .st{font-size:12.5px}
+  .lead{font-size:16px}
+  .calc{margin-top:20px;padding:16px 16px 18px;border-radius:22px}
+  .calc h3{font-size:14px}.calc h3 small{font-size:12px}
+  .seg{gap:6px;margin:12px 0 10px}.seg button{padding:10px 4px;font-size:13px;border-radius:12px}
+  .chips{gap:6px}.chips button{padding:7px 12px;font-size:13px}
+  .tot{flex-direction:column;align-items:stretch;gap:12px}
+  .tot b{font-size:28px}.tot small{max-width:none}
+  .tot .btn{width:100%}
+  .trust{font-size:13px;gap:6px 16px}
+  .vis{aspect-ratio:auto;height:auto;display:flex;flex-direction:column;gap:12px}
+  .vis .ph{position:relative;inset:auto;aspect-ratio:4/4.4;border-radius:24px}
+  .tag{top:14px;left:14px;font-size:11px;padding:7px 12px}
+  .thumbs{position:absolute;left:auto;right:12px;top:auto;bottom:auto;top:calc((100vw - 2 * var(--pad)) * 1.1 - 118px);grid-auto-flow:column;gap:8px}
+  .thumbs button{width:92px;height:92px;border-radius:16px}
+  .quote{position:relative;left:auto;right:auto;bottom:auto;padding:18px 18px}
+  .quote p{font-size:15.5px}
+  .mq{margin-top:34px}.mq-in span{font-size:19px;gap:34px;padding:16px 17px}
+}
+
+/* ===== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ (задержка в --dl, не --d) ===== */
+.js [data-rv]{opacity:0;transform:translate3d(0,32px,0);transition:opacity .8s var(--ease),transform 1.1s var(--ease);transition-delay:var(--dl,0s)}
+.js [data-rv].in{opacity:1;transform:none}
+
+/* ===== 2. УСЛУГИ: фото на всю карточку ===== */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.sc{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#111;isolation:isolate;border:1px solid rgba(255,255,255,.08)}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.14);transition:transform 1.6s var(--ease)}
+.sc.in img{transform:scale(1)}
+.sc:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.2) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,.55) 54%,rgba(0,0,0,.94) 100%)}
+.svc-tag{position:absolute;top:14px;left:14px;z-index:2;font:700 11px var(--b);letter-spacing:.12em;text-transform:uppercase;background:var(--acc);color:var(--accInk);border-radius:999px;padding:6px 11px}
+.sc .bd{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 22px;display:flex;flex-direction:column;gap:8px}
+.sc h3{font:800 24px/1.12 var(--d);text-transform:uppercase}
+.sc p{color:rgba(255,255,255,.82);font-size:15px;line-height:1.5}
+.sc .pr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font:700 16px var(--b)}
+.sc .pr small{display:block;font:500 11.5px var(--b);color:rgba(255,255,255,.6);letter-spacing:.04em}
+.sc .pr a{font:600 14px var(--b);color:rgba(255,255,255,.9);white-space:nowrap}
+.sc .pr a:after{content:"";position:absolute;inset:0;z-index:1}
+.js .sc .bd>*{opacity:0;transform:translate3d(0,16px,0);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--dl,0s) + .25s)}
+.js .sc .bd>:nth-child(2){transition-delay:calc(var(--dl,0s) + .32s)}
+.js .sc .bd>:nth-child(3){transition-delay:calc(var(--dl,0s) + .39s)}
+.js .sc.in .bd>*{opacity:1;transform:none}
+@media (hover:hover){.sc:hover img{transform:scale(1.05);transition-duration:.9s}.sc:hover{border-color:rgba(255,255,255,.3)}}
+.swipe{display:none}
+@media (max-width:1080px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .svc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:32px calc(-1 * var(--pad)) 0;padding:0 var(--pad) 4px;scroll-padding:0 var(--pad);scrollbar-width:none}
+  .svc::-webkit-scrollbar{display:none}
+  .sc{flex:0 0 84%;scroll-snap-align:start}
+  .sc .bd{padding:20px 18px 18px}.sc h3{font-size:21px}.sc p{font-size:14px}
+  .swipe{display:block;margin-top:14px;color:var(--dim);font:500 13px var(--b)}
+}
+
+/* ===== 3. БЫЛО / СТАЛО ===== */
+.ba{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-top:40px}
+.pair{border:1px solid var(--line);border-radius:var(--r);background:#0c0c0d;padding:12px;display:flex;flex-direction:column}
+.pair-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.pair figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#111}
+.pair img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.pair figcaption{position:absolute;top:10px;left:10px;font:700 11px var(--b);letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 10px}
+.pair figure.af figcaption{background:var(--acc);border-color:var(--acc)}
+.pair p{color:var(--dim);font-size:15px;padding:14px 6px 4px}
+.pair.wide figure{aspect-ratio:4/3}
+@media (max-width:860px){.ba{grid-template-columns:1fr}}
+
+/* ===== 4. СВЕТ НА ДОРОГЕ ===== */
+.night{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.night figure{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.08);aspect-ratio:3/4;background:#000}
+.night img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .9s var(--ease)}
+.night figure:hover img{transform:scale(1.04)}
+.night figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;font:600 15px var(--b);background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
+@media (max-width:860px){.night{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.night figure{border-radius:16px}.night figcaption{font-size:13px;padding:30px 12px 10px}}
+
+/* ===== 5. ЦЕНЫ: вкладки + карточки ===== */
+.pl-head{text-align:center;max-width:780px;margin:0 auto 36px}
+.pl-head h2{margin:14px 0 0}
+.pl-head .num{justify-content:center}
+.pl-head p{color:var(--dim);font-size:17px;margin:16px auto 0;max-width:600px}
+.note{display:inline-flex;align-items:center;gap:10px;margin-top:18px;border:1px solid rgba(255,210,63,.35);background:rgba(255,210,63,.07);color:#f1e3b0;border-radius:999px;padding:8px 16px;font:500 14px var(--b)}
+.note b{color:var(--sun)}
+.pl-ctrl{display:flex;justify-content:center;margin-top:26px}
+.seg2{position:relative;display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:#0d0d0e}
+.seg2 i{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--acc);transition:transform .5s var(--ease),width .5s var(--ease)}
+.seg2 button{position:relative;z-index:1;border:0;background:none;color:#cfcfcb;font:600 15px var(--b);padding:11px 22px;border-radius:999px;cursor:pointer;transition:color .35s}
+.seg2 button.on{color:var(--accInk)}
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;transition:opacity .2s,transform .2s}
+.pcards.out{opacity:0;transform:translate3d(0,8px,0)}
+.pc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:#0c0c0d;border-radius:22px;padding:26px 22px 22px;animation:pcin .75s var(--ease) both;animation-delay:calc(var(--i) * .07s)}
+.js .pcards:not(.seen) .pc{animation-play-state:paused}
+.pc.hit{border-color:rgba(78,163,255,.45);background:linear-gradient(180deg,#121a24,#0c0c0d 60%)}
+.pc.hit:before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+@keyframes pcin{from{opacity:0;transform:translate3d(0,24px,0) scale(.985)}}
+.pc-top{display:flex;justify-content:space-between;align-items:start;gap:10px;min-height:48px}
+.pc-top b{font:700 18.5px/1.25 var(--b)}
+.pc-badge{flex-shrink:0;font:700 10.5px/1.25 var(--b);letter-spacing:.12em;text-transform:uppercase;background:var(--acc);color:var(--accInk);border-radius:999px;padding:6px 10px}
+.pc p{color:var(--dim);font-size:14.5px;line-height:1.5;margin-top:10px;flex:1}
+.pc-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:22px 0 4px;white-space:nowrap}
+.pc-price strong{font:900 34px/1 var(--d);letter-spacing:-.03em}
+.pc-price small{color:var(--dim);font:500 14px var(--b)}
+.pc-o{color:#c9b97a;font:500 12.5px var(--b);margin-bottom:16px;min-height:19px}
+.pc .btn{width:100%;padding:14px 18px}
+.pl-hint{text-align:center;color:var(--dim);font-size:16px;margin-top:28px}
+.pl-hint a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1080px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.seg2 button{padding:10px 18px;font-size:14px}.pcards{grid-template-columns:1fr;gap:10px}.pc{padding:20px 18px 18px}.pc-top{min-height:0}.pc-price{margin-top:16px}.pc-price strong{font-size:30px}.note{font-size:13px;border-radius:16px;text-align:left}}
+
+/* ===== 6. РАБОТЫ: галерея + лайтбокс ===== */
+.gal{columns:4 260px;column-gap:14px;margin-top:40px}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;background:#111;cursor:zoom-in;break-inside:avoid}
+.gal img{width:100%;height:auto;transition:transform .9s var(--ease)}
+.gal button:hover img{transform:scale(1.04)}
+.gal button.hide{display:none}
+.more{display:flex;justify-content:center;margin-top:18px}
+@media (max-width:640px){.gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px;border-radius:14px}}
+.lb{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:min(1100px,100%);max-height:86svh;border-radius:16px;object-fit:contain}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:24px;cursor:pointer;color:#fff}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;margin-top:-24px}.lb .nx{right:16px;top:50%;margin-top:-24px}
+@media (max-width:640px){.lb .pv,.lb .nx{top:auto;bottom:20px;margin:0}.lb .pv{left:calc(50% - 60px)}.lb .nx{right:calc(50% - 60px)}}
+
+/* ===== 7. О МАСТЕРСКОЙ ===== */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-ph{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.1);aspect-ratio:4/4.6}
+.about-ph img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:30px}
+.facts div{background:#0c0c0d;padding:20px 20px 18px}
+.facts b{display:block;font:800 22px/1.15 var(--d);text-transform:uppercase}
+.facts span{display:block;color:var(--dim);font-size:14.5px;margin-top:6px;line-height:1.45}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:30px}.about-ph{aspect-ratio:4/3.4}}
+@media (max-width:640px){.facts{grid-template-columns:1fr}.facts b{font-size:19px}}
+
+/* ===== 8. ОТЗЫВЫ ===== */
+.rv-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:20px;padding:14px 20px;background:#0c0c0d}
+.score b{font:900 44px/1 var(--d)}
+.score span{color:var(--dim);font-size:14px;line-height:1.4}
+.score i{font-style:normal;color:var(--sun);letter-spacing:2px}
+.rvs{columns:3 320px;column-gap:16px;margin-top:36px}
+.rv{break-inside:avoid;margin-bottom:16px;border:1px solid var(--line);border-radius:22px;background:#0c0c0d;padding:22px 22px 18px}
+.rv .s{color:var(--sun);letter-spacing:2px;font-size:14px}
+.rv p{font-size:15.5px;line-height:1.6;margin:10px 0 14px;color:#e6e6e2}
+.rv small{color:var(--dim);font-size:13.5px}
+.rv small b{color:var(--ink);font-weight:600}
+
+/* ===== 9. ВОПРОСЫ ===== */
+.faq{max-width:900px;margin-top:36px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:700 18px/1.35 var(--b)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;color:var(--acc);transition:transform .3s var(--ease)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:var(--dim);font-size:16px;padding:0 50px 22px 0}
+@media (max-width:640px){.faq summary{font-size:16px;padding:18px 0}.faq p{padding-right:0;font-size:15px}}
+
+/* ===== 10. КАРТА ===== */
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:40px}
+.mc{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:540px;padding:26px;border:1px solid rgba(255,255,255,.1);border-radius:var(--r);background:#0b0b0c;overflow:hidden}
+/* карта района: свой SVG из данных OpenStreetMap (дороги, здания, вода), без внешних запросов */
+.mc-map-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.mc:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#0b0b0c 0,rgba(11,11,12,.9) 24%,rgba(11,11,12,0) 50%),linear-gradient(180deg,rgba(11,11,12,.6),rgba(11,11,12,0) 18%),radial-gradient(ellipse 75% 75% at 50% 36%,transparent 55%,rgba(11,11,12,.5))}
+.m-bg{fill:#0e121a}.m-land path{fill:#121823}.m-wood path{fill:#112019}
+.m-water path{fill:#0e2134;stroke:#173250;stroke-width:2}
+.m-path path{fill:none;stroke:#1d2533;stroke-width:2.5;stroke-dasharray:7 7}
+.m-minor path{fill:none;stroke:#2c3749;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.m-major-c path{fill:none;stroke:#18212e;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.m-major path{fill:none;stroke:#4f74a0;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;transition:stroke-dashoffset 2.4s var(--ease) .2s}
+.js .m-major path{stroke-dashoffset:1}.js .mc.in .m-major path{stroke-dashoffset:0}
+.m-b path{fill:#1b2230;stroke:#2a3547;stroke-width:1.5}
+.m-me path{fill:rgba(78,163,255,.4);stroke:var(--acc);stroke-width:3}
+.m-lbl text{font:600 22px var(--b);fill:#8d9ab0;letter-spacing:.05em}
+.m-dot{fill:var(--acc);stroke:#0b0b0c;stroke-width:6}
+.m-drop{filter:drop-shadow(0 0 14px rgba(78,163,255,.75))}
+.m-r{fill:none;stroke:var(--acc);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.mc.in .m-r{animation:mring 2.6s ease-out 1.8s infinite}.mc.in .m-r2{animation-delay:3.1s}
+@keyframes mring{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.5);opacity:0}}
+.js .m-drop{opacity:0;transform:translateY(-70px);transition:opacity .5s,transform .9s cubic-bezier(.34,1.56,.64,1)}
+.js .mc.in .m-drop{opacity:1;transform:none;transition-delay:1s}
+.m-tag rect{fill:#f4f4f2}.m-tag .t1{font:800 34px var(--d);fill:#0b0b0c}.m-tag .t2{font:600 23px var(--b);fill:#55554f}
+.js .m-tag{opacity:0;transform:translateX(-12px);transition:opacity .6s,transform .8s var(--ease)}
+.js .mc.in .m-tag{opacity:1;transform:none;transition-delay:1.6s}
+.mc-osm{position:absolute;z-index:2;right:26px;top:66px;font:500 10.5px var(--b);color:#5c6577}
+.mc-osm:hover{color:var(--ink)}
+@keyframes ping{0%{transform:scale(.4);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+.mc-top,.mc-bot{position:relative;z-index:2}
+.mc-top{display:flex;justify-content:space-between;align-items:center}
+.mc-ic{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.mc-ic svg{width:22px;height:22px}
+.mc-live{display:flex;align-items:center;gap:9px;font:700 12px var(--b);letter-spacing:.14em;text-transform:uppercase;color:#d6d6d2}
+.mc-live i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:blink 2.6s ease-in-out infinite}
+.mc-live.cl i{background:#f59e0b;box-shadow:0 0 12px #f59e0b}
+@keyframes blink{50%{opacity:.35}}
+.mc-k{display:block;font:600 12px var(--b);letter-spacing:.2em;text-transform:uppercase;color:#77776f}
+.mc-addr{position:relative;display:inline-block;font:800 28px/1.2 var(--d);margin-top:10px;padding-bottom:10px}
+.mc-addr:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--acc),rgba(255,255,255,.15) 60%,transparent);transform:scaleX(.3);transform-origin:left;transition:transform 1.2s var(--ease) .3s}
+.mc.in .mc-addr:after{transform:scaleX(1)}
+.mc-sub{display:block;color:var(--dim);font-size:15px;margin-top:10px}
+.mc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.mc-map{position:absolute;inset:0;z-index:5;border:0;width:100%;height:100%;display:none}
+.mc.live-map .mc-map{display:block}
+.off .mc-live i,.off .m-r{animation-play-state:paused}
+.ct-list{display:flex;flex-direction:column;gap:10px}
+.ct{display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid var(--line);border-radius:22px;background:#0c0c0d;transition:border-color .25s,background .25s}
+.ct:hover{border-color:rgba(255,255,255,.3);background:#111114}
+.ct i{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:14px;background:var(--acc);color:#fff}
+.ct i svg{width:22px;height:22px}
+.ct span{flex:1;min-width:0}
+.ct b{display:block;font:700 17px var(--b)}
+.ct small{display:block;color:var(--dim);font-size:14px}
+.ct em{font-style:normal;color:#77776f}
+@media (max-width:900px){.contact{grid-template-columns:1fr}.mc{min-height:500px}}
+@media (max-width:640px){.mc{padding:20px}.mc-osm{right:20px;top:58px}.mc-map-svg{right:auto;left:-40%;width:140%}.mc-addr{font-size:23px}}
+
+/* ===== 11. ФИНАЛ: кнопки с бликом (только тут и в шапке окна) ===== */
+.btn.glow{position:relative;isolation:isolate;overflow:hidden;color:#e9e9e6;background:rgba(255,255,255,.16);border:0;box-shadow:0 18px 40px -18px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.6)}
+.btn.glow:before{content:"";position:absolute;left:50%;top:50%;width:220%;aspect-ratio:1;z-index:-2;background:conic-gradient(from 0deg,transparent 0 58%,rgba(var(--glow-rgb),.08) 68%,rgba(var(--glow-rgb),.55) 77%,rgba(var(--glow-rgb),.7) 79%,rgba(var(--glow-tint),.3) 82%,transparent 88%);transform:translate(-50%,-50%) rotate(0);animation:glowspin var(--glow-speed) linear infinite}
+.btn.glow:after{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:inherit;background:radial-gradient(120% 90% at 50% 0%,#1d2633 0,#0d0f13 55%,#060607 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.btn.glow svg{width:19px;height:19px;opacity:.85;flex-shrink:0}
+.btn.glow:hover{color:#fff;transform:translateY(-2px);box-shadow:0 22px 50px -18px rgba(var(--glow-rgb),.3),0 0 0 1px rgba(0,0,0,.6)}
+@keyframes glowspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.off .btn.glow:before{animation-play-state:paused}
+.btn.glow.big{padding:19px 34px;font-size:16.5px}
+.btn.glow.ic{width:62px;height:62px;padding:0;border-radius:50%}
+.btn.glow.ic:before{width:260%;animation-duration:calc(var(--glow-speed) - 1s);animation-direction:reverse}
+.final{text-align:center;padding:110px 0 120px}
+.final .num{justify-content:center}
+.final .sub{margin:0 auto}
+.final .btns{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px}
+.fphone{margin-top:20px;color:var(--dim);font-size:15px}.fphone a{color:var(--ink);font-weight:600}
+@media (max-width:640px){.final .btns{flex-wrap:nowrap}.btn.glow.big{flex:1;padding:17px 18px;font-size:15px}.btn.glow.ic{flex:0 0 58px;width:58px;height:58px}}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* ===== Нижняя панель на телефоне ===== */
+.mbar{display:none}
+@media (max-width:640px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px var(--pad) max(10px,env(safe-area-inset-bottom));background:rgba(10,10,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar .btn{flex:1;padding:14px 10px}
+  .mbar .btn.gh{flex:0 0 54px;padding:0}
+  footer{padding-bottom:100px}
+}
+
+/* ===== ОКНО ЗАПИСИ (Telegram / звонок) ===== */
+html.lock{overflow:hidden}
+.bk{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
+.bk.on{visibility:visible;pointer-events:auto;transition:none}
+.bk-bg{position:absolute;inset:0;background:rgba(0,0,0,.72);opacity:0;transition:opacity .45s ease}
+.bk.on .bk-bg{opacity:1}
+.bk-card{position:relative;width:min(460px,100%);border-radius:28px;overflow:hidden;isolation:isolate;background:rgba(255,255,255,.1);box-shadow:0 40px 120px -30px #000;opacity:0;transform:translate3d(0,26px,0) scale(.97);transition:opacity .45s ease,transform .6s var(--ease)}
+.bk.on .bk-card{opacity:1;transform:none}
+.bk-card:before{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;z-index:-2;background:conic-gradient(from 0deg,transparent 0 60%,rgba(var(--glow-rgb),.06) 70%,rgba(var(--glow-rgb),.32) 79%,rgba(var(--glow-tint),.16) 84%,transparent 90%);transform:translate(-50%,-50%);animation:glowspin 11s linear infinite}
+.bk:not(.on) .bk-card:before{animation-play-state:paused}
+.bk-card:after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:27px;background:radial-gradient(120% 70% at 50% 0%,#1a1f27 0,#0c0c0d 55%,#080809 100%)}
+.bk-in{position:relative;padding:30px 26px 24px}
+.bk-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfcfcb;font-size:22px;line-height:1;cursor:pointer}
+.bk-grab{display:none}
+.bk-k{display:block;font:600 12px var(--b);letter-spacing:.2em;text-transform:uppercase;color:#77776f}
+.bk-in h3{font:800 25px/1.2 var(--d);text-transform:uppercase;margin:10px 50px 8px 0}
+.bk-sub{color:var(--dim);font-size:15px}
+.bk-msg{margin-top:16px;border:1px dashed var(--line);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;color:#d9d9d5;background:rgba(255,255,255,.02)}
+.bk-msg small{display:block;color:#77776f;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.bk-list{display:grid;gap:8px;margin-top:16px}
+.bk-o{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);transition:background .25s,border-color .25s,transform .25s}
+.bk-o.main{border-color:rgba(78,163,255,.5);background:rgba(78,163,255,.08)}
+.bk-o:hover,.bk-o:focus-visible{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);outline:none}
+.bk-o:active{transform:scale(.98)}
+.bk-o i{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:var(--acc);color:#fff}
+.bk-o i svg{width:22px;height:22px}
+.bk-o span{flex:1;min-width:0}
+.bk-o b{display:block;font:700 16px var(--b)}
+.bk-o small{display:block;color:var(--dim);font-size:13.5px;margin-top:1px}
+.bk-o em{font-style:normal;color:#77776f;transition:transform .25s,color .25s}
+.bk-o:hover em{transform:translateX(4px);color:var(--ink)}
+.bk-note{min-height:20px;margin-top:12px;color:#cfcfcb;font-size:13.5px;text-align:center}
+@media (max-width:640px){
+  .bk{place-items:end center;padding:0}
+  .bk-card{width:100%;border-radius:28px 28px 0 0;transform:translate3d(0,100%,0);transition:opacity .3s ease,transform .6s var(--ease)}
+  .bk-card:after{border-radius:27px 27px 0 0;inset:1px 1px 0 1px}
+  .bk-in{padding:12px 20px max(22px,env(safe-area-inset-bottom))}
+  .bk-grab{display:block;width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin:0 auto 18px}
+  .bk-x{top:22px}.bk-in h3{font-size:21px}
+}
+
+/* ===== ФОН-ШЕЙДЕР после первого экрана ===== */
+.shd{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease;overflow:hidden;contain:strict}
+.shade-on .shd{opacity:1}
+.shd i{position:absolute;border-radius:50%}
+.shd .b1{width:130vmax;height:80vmax;left:-45vmax;bottom:-46vmax;background:radial-gradient(closest-side,rgba(var(--shd-rgb),.24),rgba(var(--shd-rgb),.08) 45%,transparent);animation:sd1 28s ease-in-out infinite alternate}
+.shd .b2{width:100vmax;height:60vmax;right:-38vmax;top:6vh;background:radial-gradient(closest-side,rgba(var(--shd-rgb),.14),rgba(var(--shd-rgb),.04) 50%,transparent);animation:sd2 34s ease-in-out infinite alternate}
+.shd .b3{width:80vmax;height:45vmax;left:15vw;top:-28vmax;background:radial-gradient(closest-side,rgba(255,210,63,.06),transparent);animation:sd3 40s ease-in-out infinite alternate}
+@keyframes sd1{to{transform:translate3d(22vw,-12vh,0) rotate(-10deg)}}
+@keyframes sd2{to{transform:translate3d(-18vw,14vh,0) rotate(8deg)}}
+@keyframes sd3{to{transform:translate3d(-12vw,10vh,0) scale(1.15)}}
+.shd .grn{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px;opacity:.08}
+html:not(.shade-on) .shd i{animation-play-state:paused}
+@media (max-width:640px){.shd .b1{animation-duration:34s}.shd .b2{display:none}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js [data-rv],.js .sc .bd>*{opacity:1;transform:none}.sc img{transform:none}}
+</style>
+</head>
+<body>
+<div class="shd" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="grn"></span></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Свет Наука, наверх"><img src="img/logo.png" alt="" width="46" height="46">Свет Наука</a>
+    <nav aria-label="Разделы"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+    <div class="r"><a class="ph" href="tel:+79264621002">+7 (926) 462-10-02</a><a class="btn acc" href="#book" data-book>Записаться</a></div>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1. ПЕРВЫЙ ЭКРАН -->
+<section class="hero" id="hero">
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="hero-g">
+      <div class="hero-t">
+        <a class="pill" href="https://yandex.ru/maps/org/98478747405/reviews/" target="_blank" rel="noopener"><span class="st">★&nbsp;4,9</span><span>93 оценки на Яндекс Картах · Щёлково</span></a>
+        <h1><span>Тюнинг и ремонт</span> <em>фар в Щёлково</em></h1>
+        <p class="lead">Если плохо светят фары, это к нам.</p>
+        <div class="calc" id="calc">
+          <h3><span>Цена для вашей машины за&nbsp;30&nbsp;секунд</span> <small>цены от</small></h3>
+          <div class="seg" id="ftype" role="radiogroup" aria-label="Какие сейчас фары"></div>
+          <div class="chips" id="fchips" aria-label="Что сделать"></div>
+          <div class="tot">
+            <div><b id="ftot">от 38 000 ₽</b><small id="fnote">цена от, за пару фар. Точную назовём по фото</small></div>
+            <a class="btn acc" href="#book" data-book data-calc>Записаться на эту сумму →</a>
+          </div>
+        </div>
+        <div class="trust"><span>ежедневно 10–19</span><span>подбор под машину</span><span>93 оценки</span></div>
+      </div>
+      <div class="vis">
+        <div class="ph"><img src="img/hero.jpg" alt="Синий кроссовер в студии под шестигранным светом" width="960" height="1280" fetchpriority="high"></div>
+        <div class="tag"><i></i>Работа студии</div>
+        <div class="thumbs">
+          <button type="button" data-lb="img/p005.jpg" aria-label="Открыть фото фары"><img src="img/p005.jpg" alt="Фара после замены линз" width="150" height="150"></button>
+          <button type="button" data-lb="img/p006.jpg" aria-label="Открыть фото фары"><img src="img/p006.jpg" alt="Фара после работы на столе" width="150" height="150"></button>
+        </div>
+        <div class="quote"><div class="s">★★★★★</div><p>«Ребята очень контактные, всё посоветовали, подобрали. Делали свет на Volvo V40, думала фары на выброс уже. Результатом очень довольна.»</p><small>Юлия Ионова · отзыв на Яндекс Картах</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="mq-in">
+    <span>Би-лед <i>✦</i> LED <i>✦</i> Фары <i>✦</i> Оптика <i>✦</i> Стёкла <i>✦</i> Полировка <i>✦</i></span>
+    <span>Би-лед <i>✦</i> LED <i>✦</i> Фары <i>✦</i> Оптика <i>✦</i> Стёкла <i>✦</i> Полировка <i>✦</i></span>
+  </div></div>
+</section>
+
+<!-- 2. УСЛУГИ -->
+<section id="services">
+  <div class="wrap">
+    <div class="num" data-rv>Услуги</div>
+    <h2 data-rv>Би-лед линзы <em>и ремонт фар</em></h2>
+    <p class="sub" data-rv>Подбираем свет под машину и под то, как вы ездите. Точную цену назовём по фото фары.</p>
+    <div class="svc">
+      <article class="sc" data-rv><img src="img/p019.jpg" alt="Би-лед линза в фаре" loading="lazy"><span class="svc-tag">Чаще всего</span><div class="bd"><h3>Би-лед линзы</h3><p>Ставим линзы в штатные фары. Яркий белый свет и чёткая граница, встречных не слепит.</p><div class="pr"><span>от 38 000 ₽<small>за пару</small></span><a href="#book" data-book data-msg="Здравствуйте, я с сайта. Хочу узнать цену на би-лед линзы. Машина: ">Узнать цену →</a></div></div></article>
+      <article class="sc" data-rv><img src="img/p023.jpg" alt="LED фара Mercedes после работы" loading="lazy"><div class="bd"><h3>Ксенон на LED</h3><p>Меняем уставший штатный ксенон на LED-модули. Обычно за один день.</p><div class="pr"><span>от 38 000 ₽<small>за пару</small></span><a href="#book" data-book data-msg="Здравствуйте, я с сайта. Хочу заменить ксенон на LED. Машина: ">Узнать цену →</a></div></div></article>
+      <article class="sc" data-rv><img src="img/p045.jpg" alt="Фара после замены стекла" loading="lazy"><div class="bd"><h3>Замена стёкол фар</h3><p>Треснуло или помутнело стекло? Меняем только стекло, а не фару целиком.</p><div class="pr"><span>по фото<small>назовём цену</small></span><a href="#book" data-book data-msg="Здравствуйте, я с сайта. Нужно заменить стекло фары. Машина: ">Узнать цену →</a></div></div></article>
+      <article class="sc" data-rv><img src="img/p060.jpg" alt="Фара после ремонта" loading="lazy"><div class="bd"><h3>Ремонт фар</h3><p>Потеет, не горит, мигает, сломаны крепления. Находим причину и чиним.</p><div class="pr"><span>по фото<small>назовём цену</small></span><a href="#book" data-book data-msg="Здравствуйте, я с сайта. Нужен ремонт фары, пришлю фото. Машина: ">Прислать фото →</a></div></div></article>
+      <article class="sc" data-rv><img src="img/p107.jpg" alt="Фары после полировки" loading="lazy"><div class="bd"><h3>Полировка и бронь</h3><p>Полируем и клеим плёнку. Фары снова прозрачные и защищены от сколов.</p><div class="pr"><span>от 3 000 ₽<small>полировка, бронь от 8 000</small></span><a href="#book" data-book data-msg="Здравствуйте, я с сайта. Хочу полировку и бронь фар. Машина: ">Узнать цену →</a></div></div></article>
+      <article class="sc" data-rv><img src="img/p070.jpg" alt="Фара праворульного автомобиля после работы" loading="lazy"><div class="bd"><h3>Евросвет и штатный LED</h3><p>Переводим праворульные фары на европейский свет и усиливаем слабый заводской LED.</p><div class="pr"><span>по фото<small>назовём цену</small></span><a href="#book" data-book data-msg="Здравствуйте, я с сайта. Нужен евросвет или улучшение штатного LED. Машина: ">Узнать цену →</a></div></div></article>
+    </div>
+    <p class="swipe">Листайте →</p>
+  </div>
+</section>
+
+<!-- 3. БЫЛО / СТАЛО -->
+<section class="alt" id="ba">
+  <div class="wrap">
+    <div class="num" data-rv>Было и стало</div>
+    <h2 data-rv>Фары <em>до и после</em></h2>
+    <div class="ba">
+      <div class="pair" data-rv>
+        <div class="pair-g">
+          <figure><img src="img/p104.jpg" alt="Фара до работы, мутное стекло" loading="lazy" data-lb="img/p104.jpg" style="object-position:50% 38%"><figcaption>Было</figcaption></figure>
+          <figure class="af"><img src="img/p107.jpg" alt="Та же машина, фара после работы" loading="lazy" data-lb="img/p107.jpg"><figcaption>Стало</figcaption></figure>
+        </div>
+        <p>Мутные фары снова прозрачные.</p>
+      </div>
+      <div class="pair wide" data-rv>
+        <div class="pair-g">
+          <figure><img src="img/p015a.jpg" alt="Фара до работы" loading="lazy" data-lb="img/p015a.jpg" style="object-position:50% 50%"><figcaption>Было</figcaption></figure>
+          <figure class="af"><img src="img/p015b.jpg" alt="Та же фара после работы" loading="lazy" data-lb="img/p015b.jpg" style="object-position:50% 50%"><figcaption>Стало</figcaption></figure>
+        </div>
+        <p>Жёлтая матовая фара после восстановления и новых линз.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. СВЕТ НА ДОРОГЕ -->
+<section id="night">
+  <div class="wrap">
+    <div class="num" data-rv>Свет на дороге</div>
+    <h2 data-rv>Как светят фары <em>после работы</em></h2>
+    <p class="sub" data-rv>Свежие фото из нашего Telegram-канала: машины после работы и свет новых фар на дороге.</p>
+    <div class="night">
+      <figure data-rv><img src="img/n22_8.jpg" alt="Mercedes C W204: свет новых фар на дороге ночью" loading="lazy" data-lb="img/n22_8.jpg"><figcaption>Mercedes C W204</figcaption></figure>
+      <figure data-rv><img src="img/n21_7.jpg" alt="Kia Sportage 4: свет новых фар на дороге ночью" loading="lazy" data-lb="img/n21_7.jpg"><figcaption>Kia Sportage 4</figcaption></figure>
+      <figure data-rv><img src="img/n20_6.jpg" alt="Volkswagen Touareg: свет новых фар на дороге ночью" loading="lazy" data-lb="img/n20_6.jpg"><figcaption>Volkswagen Touareg</figcaption></figure>
+      <figure data-rv><img src="img/n16_8.jpg" alt="Hyundai Santa Fe: свет новых фар на дороге ночью" loading="lazy" data-lb="img/n16_8.jpg"><figcaption>Hyundai Santa Fe</figcaption></figure>
+      <figure data-rv><img src="img/n15_3.jpg" alt="Nissan Pathfinder: свет новых фар на дороге ночью" loading="lazy" data-lb="img/n15_3.jpg"><figcaption>Nissan Pathfinder</figcaption></figure>
+      <figure data-rv><img src="img/n01_5.jpg" alt="Mercedes GLK: свет новых фар на дороге ночью" loading="lazy" data-lb="img/n01_5.jpg"><figcaption>Mercedes GLK</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ЦЕНЫ (от владельца 20.11: линзы от 38 000, полировка от 3 000, бронеплёнка от 8 000) -->
+<section id="prices" class="alt">
+  <div class="wrap">
+    <div class="pl-head" data-rv>
+      <div class="num">Цены</div>
+      <h2>Сколько <em>стоит</em></h2>
+      <p>Цена зависит от модели фар и их состояния. Пришлите фото фары, и мы назовём точную сумму.</p>
+      <span class="note"><b>!</b> Цены от. Точную сумму назовём по фото фары</span>
+      <div class="pl-ctrl"><div class="seg2" id="ptabs" role="tablist"><i aria-hidden="true"></i></div></div>
+    </div>
+    <div class="pcards" id="plist"></div>
+    <p class="pl-hint">Не знаете, что выбрать? <a href="#book" data-book data-msg="Здравствуйте, я с сайта. Пришлю фото фар, подскажите, что лучше сделать. Машина: " data-sub="Пришлите фото фар в чат, подскажем.">Пришлите фото фары</a>, подскажем.</p>
+  </div>
+</section>
+
+<!-- 6. РАБОТЫ -->
+<section id="works">
+  <div class="wrap">
+    <div class="num" data-rv>Работы</div>
+    <h2 data-rv>Наши <em>работы</em></h2>
+    <p class="sub" data-rv>Фары после работы: новые линзы, стёкла и полировка. Нажмите на фото, чтобы увеличить.</p>
+    <div class="gal" id="gal"></div>
+    <div class="more"><button class="btn gh" type="button" id="galMore">Показать ещё</button></div>
+  </div>
+</section>
+
+<!-- 7. О МАСТЕРСКОЙ -->
+<section class="alt" id="about">
+  <div class="wrap about">
+    <div class="about-ph" data-rv><img src="img/p113.jpg" alt="Машина в студии Свет Наука под шестигранным светом" loading="lazy"></div>
+    <div>
+      <div class="num" data-rv>О мастерской</div>
+      <h2 data-rv>Мастерская <em>автосвета</em></h2>
+      <p class="sub" data-rv>Занимаемся только светом и фарами. Мастер Артём сначала расспросит, где и как вы ездите, и подберёт решение по цене и качеству, без лишнего.</p>
+      <div class="facts" data-rv>
+        <div><b>За один день</b><span>обычно отдаём машину вечером. Сложные фары до полутора дней</span></div>
+        <div><b>Гарантия</b><span>пожизненная на работы, 2 года на светодиодные модули</span></div>
+        <div><b>Стекло, а не фара</b><span>меняем только стекло, когда другие предлагают фару целиком</span></div>
+        <div><b>Оплата</b><span>наличные, карта, перевод, рассрочка. Есть подарочный сертификат</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ОТЗЫВЫ (с Яндекс Карт, без правок по смыслу) -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="rv-top">
+      <div><div class="num" data-rv>Отзывы</div><h2 data-rv>Отзывы <em>клиентов</em></h2></div>
+      <a class="score" href="https://yandex.ru/maps/org/98478747405/reviews/" target="_blank" rel="noopener" data-rv><b>4,9</b><span><i>★★★★★</i><br>93 оценки, 47 отзывов<br>на Яндекс Картах →</span></a>
+    </div>
+    <div class="rvs">
+      <div class="rv" data-rv><div class="s">★★★★★</div><p>Наконец-то сбылась моя давняя мечта: заменить штатный ксенон на LED-оптику. Кто владеет Nissan Murano Z51, поймёт мою боль. Работа заняла 8 часов, в 10:00 отдали машину, в 18:00 забрали. Разница колоссальная!</p><small><b>Ренат Абдрахманов</b> · сентябрь</small></div>
+      <div class="rv" data-rv><div class="s">★★★★★</div><p>Детально расспросил, в каких условиях я езжу, подобрал идеальные линзы, честно отговорил от лишних «наворотов» и не стал раздувать бюджет. Теперь равномерная заливка светом от бампера до чёткой СТГ. После полировки и бронеплёнки ощущение, что стёкол у фар вообще нет.</p><small><b>Павел Крылов</b> · ноябрь</small></div>
+      <div class="rv" data-rv><div class="s">★★★★★</div><p>Треснуло стекло фары. Все сервисы отказывались, говорили, что будут менять только фару целиком. Здесь не увидели никаких проблем: оперативно заказали стекло, быстро и чётко всё поменяли.</p><small><b>Елена И.</b> · апрель 2025</small></div>
+      <div class="rv" data-rv><div class="s">★★★★★</div><p>Штатный ксенон на Hyundai Santa Fe 3 сильно подустал, плюс потухли ДХО. После осмотра предложили оптимальное решение. Такого вау-эффекта я не ожидал!</p><small><b>Евгений Ю.</b> · ноябрь</small></div>
+      <div class="rv" data-rv><div class="s">★★★★★</div><p>На Mercedes GLC отключилась фара, диагностика ничего не показывает, а весь блок мигает как гирлянда. Нашли проблему и устранили, не понадобилась дорогостоящая блок-фара.</p><small><b>Андрей W.</b> · ноябрь</small></div>
+      <div class="rv" data-rv><div class="s">★★★★★</div><p>Приезжал на апгрейд оптики Toyota Prius 30, задачка со звёздочкой. Сначала поменяли линзы, через пару месяцев стёкла фар и бронь. До этого ставил линзы в Ярославле в разных сервисах, а сюда приехал за качеством и не прогадал.</p><small><b>Виктор Р.</b> · март</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ВОПРОСЫ (ответы из отзывов и карточки на Картах) -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="num" data-rv>Вопросы</div>
+    <h2 data-rv>Что обычно <em>спрашивают</em></h2>
+    <div class="faq" data-rv>
+      <details><summary>Сколько времени займёт работа?</summary><p>Обычно один день: утром оставляете машину, вечером забираете. Если фары сложно разбираются, до полутора дней. Точнее скажем, когда увидим фото.</p></details>
+      <details><summary>Не будет слепить встречных?</summary><p>Ставим би-лед линзы с чёткой светотеневой границей: свет идёт на дорогу, а не в глаза встречным.</p></details>
+      <details><summary>Можно заменить только стекло, а не всю фару?</summary><p>Да. Меняем стекло, пропаиваем трещины и сколы, фара выглядит как новая. Обычно это дешевле новой фары.</p></details>
+      <details><summary>Фара потеет изнутри. Это лечится?</summary><p>Да, находим, где попадает влага, и герметизируем фару.</p></details>
+      <details><summary>Есть гарантия?</summary><p>Да. На работы гарантия пожизненная, на светодиодные модули 2 года.</p></details>
+      <details><summary>Как оплатить?</summary><p>Наличными, картой, переводом или в рассрочку. Можно подарить подарочный сертификат.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. КОНТАКТЫ -->
+<section id="contacts">
+  <div class="wrap">
+    <div class="num" data-rv>Контакты</div>
+    <h2 data-rv>Как <em>нас найти</em></h2>
+    <div class="contact">
+      <div class="mc" id="map" data-rv>
+        <svg class="mc-map-svg" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1600" height="1100" class="m-bg"/>
+<g class="m-land"><path d="M-129 346L-208 435L-237 468L-236 490L-229 510L-19 702L98 574L-46 442L-91 398L-129 346Z"/><path d="M-18 714L67 623L142 715L176 689L224 752L75 1069L-41 1012L-47 1015L-50 1009L-55 1000L-49 988L-28 958L8 915L45 796L-18 714Z"/><path d="M244 1357L260 1300L237 1285L214 1149L252 1023L270 929L253 921L299 711L305 706L324 656L735 311L757 310L850 408L837 437L800 465L818 480L759 575L715 655L617 841L638 852L574 1024L499 1010L465 1003L452 1062L572 1042L784 1013L867 1102L879 1125L898 1224L881 1227L883 1238L760 1259L737 1363L663 1423L563 1415L485 1432L457 1438L446 1440L429 1443L259 1457L253 1396L244 1357Z"/><path d="M301 266L250 199L454 52L352 -81L323 -125L380 -173L544 -309L695 -99L773 -43L801 -36L849 22L608 243L556 180L450 227L413 178L301 266Z"/><path d="M1029 45L968 171L923 270L870 396L863 400L672 199L923 -41L1029 45Z"/><path d="M1131 1404L1127 1401L1275 1214L1160 1201L1164 1184L1246 1183L1293 1160L1279 1054L1490 978L1689 915L1750 1116L1572 1171L1541 1179L1329 1203L1292 1216L1134 1408L1131 1404Z"/><path d="M926 1198L940 1318L924 1352L837 1444L1097 1425L1112 1387L1265 1217L1083 1194L926 1198Z"/><path d="M192 -25L224 17L298 -41L266 -82L192 -25Z"/><path d="M158 497L270 646L293 647L421 541L645 298L546 191L158 497Z"/><path d="M109 43L230 197L50 352L-57 214L-79 199L-84 191L109 43Z"/><path d="M-52 719L30 803L-27 950L-56 994L-68 998L-66 1021L-102 1034L-127 1034L-172 1002L-189 968L-212 907L-361 722L-277 656L-282 604L-231 578L-233 549L-218 555L-217 538L-155 595L-58 696L-52 719Z"/><path d="M554 -322L651 -193L694 -156L749 -90L799 -93L857 -12L973 -103L1054 -153L942 -306L800 -196L690 -334L648 -392L554 -322Z"/><path d="M1343 -5L1339 -2L1335 28L1296 154L1276 225L1293 232L1320 210L1348 211L1361 207L1380 167L1393 112L1418 12L1381 -1L1343 -5Z"/><path d="M1248 -367L1239 -345L1240 -336L1260 -312L1306 -281L1314 -294L1311 -298L1316 -310L1311 -336L1308 -343L1261 -370L1255 -371L1248 -367Z"/><path d="M955 -597L1120 -464L1156 -443L1158 -446L1189 -409L1193 -401L1222 -381L1234 -394L1246 -395L1275 -436L1204 -488L1140 -506L1056 -557L970 -624L955 -597Z"/><path d="M-129 346L-173 310L-204 341L-199 347L-241 386L-208 435L-129 346Z"/><path d="M1122 -151L1105 -149L1076 -165L1054 -205L1161 -293L1184 -280L1122 -151Z"/><path d="M-38 301L-100 352L-101 368L38 506L74 467L81 477L102 460L57 395L45 404L-38 301Z"/><path d="M180 -16L216 30L147 69L119 33L130 25L180 -16Z"/></g><g class="m-wood"><path d="M-134 122L-94 134L449 -300L445 -349L429 -395L400 -412L-76 -58L-98 -29L-136 105L-159 115L-224 105L-222 162L-134 122Z"/><path d="M1001 974L911 972L891 1034L912 1081L946 1083L965 1046L999 1017L1001 974Z"/><path d="M-41 1161L-43 1170L-37 1197L-53 1204L-64 1157L-41 1161Z"/><path d="M-89 1108L-81 1144L-52 1135L-60 1114L-66 1118L-81 1105L-89 1108Z"/><path d="M1152 872L1132 863L1121 850L1095 859L1085 867L1076 868L1071 882L1075 899L1060 899L1049 917L1061 936L1068 931L1069 919L1060 912L1068 906L1093 915L1097 894L1090 882L1120 886L1152 872Z"/><path d="M1426 1086L1406 1088L1411 1105L1395 1127L1397 1141L1410 1130L1426 1131L1416 1110L1426 1086Z"/></g><g class="m-water"><path d="M1022 986L1041 980L1055 962L1069 938L1082 915L1098 904L1107 890L1115 889L1126 888L1133 880L1142 878L1151 879L1156 875L1160 866L1164 863L1169 860L1174 853L1180 856L1184 859L1192 857L1195 858L1195 861L1193 864L1194 868L1197 877L1195 880L1191 893L1185 900L1180 907L1176 923L1166 939L1154 956L1148 974L1129 996L1119 1009L1112 1018L1103 1046L1098 1053L1091 1058L1085 1076L1077 1102L1067 1127L1057 1137L1040 1142L1030 1140L1023 1142L1002 1135L984 1126L969 1116L961 1104L959 1085L961 1075L966 1075L970 1078L973 1075L972 1065L969 1060L972 1055L978 1052L983 1054L989 1055L993 1047L995 1035L1001 1026L1005 1019L1010 1014L1012 1001L1016 992L1022 986Z"/><path d="M190 865L199 845L212 825L222 817L228 793L240 769L251 767L258 781L258 803L256 825L243 845L221 855L201 864L190 865Z"/><path d="M1202 1172L1191 1166L1186 1154L1188 1144L1196 1141L1205 1148L1210 1156L1211 1169L1202 1172Z"/><path d="M336 -70L328 -62L320 -57L310 -60L302 -68L298 -76L300 -85L306 -94L314 -101L323 -105L328 -103L336 -96L340 -88L340 -80L338 -75L336 -70Z"/><path d="M1293 262L1278 333L1255 472L1270 677L1222 722L1224 786L1215 833L1195 845L1195 858"/><path d="M1180 856L1185 841L1195 825L1205 818"/></g>
+<g class="m-path"><path d="M-1379 1273L-1363 1276L-1352 1277L-1341 1277L-1326 1274L-1311 1268L-1297 1261L-1283 1252L-1270 1240L-1262 1227L-1258 1213L-1257 1198L-1260 1184L-1274 1159L-1276 1149L-1275 1139L-1273 1129L-1268 1121L-1260 1112L-1229 1087L-1218 1075L-1179 1043L-1163 1030L-1115 991L-1083 964L-1060 944L-533 536L-443 469L-343 397L-290 361L-285 355L-286 344L-282 336L-263 319L-180 255L-105 197L-99 194L116 33"/><path d="M882 1099L876 1038L881 996L890 974L908 958L913 957L934 953L963 953L992 948L1030 921L1049 901L1072 860L1083 825"/><path d="M2076 832L1991 785L1943 733L1898 680L1846 673L1794 696L1767 691L1573 592L1480 536"/><path d="M1403 527L1364 524L1304 503L1282 481L1282 460L1301 400L1306 323L1357 221L1379 183"/><path d="M2344 -1012L2333 -1005L2313 -978L2295 -945L2271 -902L2237 -837L2211 -776L2199 -744L2193 -734L2149 -679L2109 -647L2075 -618L2049 -594L2026 -550L2023 -511L2025 -486L2016 -462L1997 -423L1973 -391L1961 -368L1937 -363L1903 -324L1869 -287L1836 -272L1791 -263L1782 -263L1776 -262L1753 -248L1716 -229L1707 -224L1669 -198L1650 -180L1578 -145L1528 -117L1479 -77L1446 -40L1440 -27L1424 4"/><path d="M1282 481L1293 519L1303 577L1305 631L1297 684L1283 728L1272 770L1257 809L1243 847L1221 876L1210 895L1202 915"/><path d="M929 1277L931 1232L926 1215L930 1203L943 1201"/><path d="M1287 143L1306 105L1338 -9L1347 -71L1348 -116L1345 -172L1317 -265L1305 -278L1236 -324"/><path d="M-74 1041L-71 1049L-58 1082L-52 1083"/><path d="M778 1010L778 989L765 961L711 849"/><path d="M-43 1033L-44 1024L-52 1016L-50 1009L-35 993"/><path d="M1154 1193L1124 1186L1100 1176L1075 1164"/><path d="M6 -712L48 -709L113 -696L186 -658L256 -620L309 -559L329 -511L338 -483L346 -463L375 -427L390 -407L404 -373L414 -332L442 -312L473 -293"/><path d="M468 -251L470 -235"/><path d="M445 -285L453 -277L463 -265L471 -255"/><path d="M1405 -277L1400 -312L1388 -349L1378 -379L1361 -410L1335 -433L1315 -448L1278 -472L1246 -496L1215 -509L1188 -523L1158 -545L1146 -557L1126 -562L1107 -557"/><path d="M102 -345L50 -347L-2 -352L-58 -336"/><path d="M248 -486L195 -443L167 -423L102 -345L57 -271L39 -248"/><path d="M1416 -107L1414 -135L1407 -160L1412 -191L1401 -212L1405 -277"/><path d="M1270 1038L1272 1048L1279 1068L1284 1078L1290 1092L1292 1101L1292 1115L1295 1123L1307 1140L1313 1173L1315 1192"/><path d="M1190 838L1188 836"/><path d="M1153 827L1083 825"/><path d="M1196 846L1194 844"/><path d="M1194 844L1192 841L1190 838"/><path d="M1221 876L1208 861L1196 846"/><path d="M1465 557L1427 540L1403 527"/><path d="M1202 915L1208 929L1207 939L1213 956"/><path d="M1207 964L1217 989L1222 999L1249 997"/><path d="M1148 805L1153 827L1168 833L1175 829L1188 836"/><path d="M1222 999L1231 1025L1236 1031L1259 1037L1270 1038L1282 1034L1291 1022"/><path d="M970 190L961 180L846 59"/><path d="M867 428L870 418L876 397"/><path d="M1070 -151L1093 -142L1109 -137L1124 -138"/><path d="M773 619L781 601L799 578L833 499L841 483L848 477L865 451"/><path d="M765 961L765 949L731 758L762 667L771 646L775 629L773 619L755 588"/><path d="M876 485L874 472L874 462L865 451L867 428"/><path d="M702 325L712 326L735 306L759 305L870 418"/><path d="M-180 255L-176 257L-159 246L-148 247L-145 246L-136 251L-123 256L-109 262L-100 261L-84 260L-74 261L-57 266L-48 269L-39 267"/><path d="M1154 1193L1150 1198L1137 1204L1121 1203"/><path d="M887 1107L915 1111L937 1113L944 1118L935 1142L929 1170"/><path d="M1379 183L1413 80L1424 4L1338 -9"/><path d="M1416 -107L1423 -43L1424 4"/><path d="M128 23L269 -90L376 -178L468 -251L471 -255L497 -275L516 -291L546 -318L652 -397L657 -400L656 -404L658 -408L715 -455L769 -498L782 -508L789 -510L796 -508"/><path d="M380 -237L445 -285"/><path d="M177 336L184 345L202 367"/><path d="M130 387L163 361"/><path d="M164 362L163 361L162 359L162 357L162 356L162 354L163 352L165 350L167 349L169 349L172 349L174 350L175 352L176 353L177 355L177 357L176 359L176 360L175 362L173 363L172 363L170 364L168 364L167 363L166 363L164 362"/><path d="M175 352L184 345"/></g><g class="m-rail"></g>
+<g class="m-minor"><path d="M1131 1404L1182 1341L1291 1210L1302 1200L1315 1192L1324 1187L1359 1169L1391 1155L1526 1105L1622 1065L1650 1122L1651 1129L1646 1135L1604 1154L1567 1165L1560 1165L1553 1162L1550 1157L1526 1105"/><path d="M252 1527L250 1468L249 1450L246 1391L241 1378L240 1375L223 1363L195 1361L143 1358L137 1353L134 1345L101 1268L71 1223L59 1211L40 1204L21 1183L11 1167L-3 1122L-16 1080L-36 1036L-43 1033L-57 1036L-74 1041L-100 1049L-119 1049L-134 1042L-174 1010L-194 975L-220 904L-259 865L-278 845L-350 749L-408 677"/><path d="M-154 196L-157 183L-158 173L-145 139L-134 58L-100 -36L390 -407L516 -503L551 -529"/><path d="M137 495L221 429L337 338L479 225"/><path d="M39 366L91 320L111 302L235 203"/><path d="M-108 183L-103 190L-99 194L-39 267L-23 285L39 366L60 394L137 495L188 566L240 633L257 652L267 658L282 661L302 657L373 603L399 582L447 546L575 435L702 325"/><path d="M837 -159L761 -259L713 -316L695 -341L659 -388L655 -393L652 -397L646 -406"/><path d="M546 -318L632 -200L685 -156L738 -92L807 -58L878 27L846 59L746 165"/><path d="M476 -2661L460 -2597L419 -2464L367 -2275L356 -2226L345 -2179L304 -2022L289 -1955L267 -1888L202 -1659L136 -1431L83 -1241L36 -1091L-37 -801L-59 -734L-275 22L-283 110L-301 165L-325 189L-330 221"/><path d="M1291 1210L1280 1203L1254 1198L1227 1197L1196 1197L1154 1193"/><path d="M1109 -338L1100 -349"/><path d="M1100 -349L1083 -371L1095 -464"/><path d="M2194 -200L2170 -227L2159 -243L2122 -296L2116 -304L2084 -318L2065 -335L2048 -342L1961 -368L1741 -435"/><path d="M2530 -981L2485 -899L2606 -794L2562 -730L2543 -699L2539 -686L2540 -675L2544 -665L2543 -655L2533 -639L2496 -599L2489 -591L2464 -562L2452 -547L2447 -525L2431 -488L2415 -465L2401 -435L2390 -406L2369 -363L2358 -346L2332 -331L2261 -263L2194 -200L2095 -102L2056 -59L1993 2L1922 71L1873 122L1860 136L1711 281L1638 358L1554 443L1534 462L1517 471L1500 485L1490 513L1480 536L1465 557L1373 701L1288 835"/><path d="M1228 -350L1238 -364L1256 -403L1279 -422L1315 -448L1350 -563L1345 -565L1148 -631L1047 -666L1027 -685L1019 -719L1010 -753L1009 -757L1003 -764"/><path d="M695 -341L762 -401"/><path d="M98 741L46 791L38 792"/><path d="M98 741L46 673L46 669L68 650L125 716L98 741"/><path d="M241 1378L246 1374L250 1368L286 1250L298 1135L311 1130L324 1097L284 1084L269 1127L298 1135"/><path d="M906 1185L903 1161L889 1110L887 1107L882 1099L868 1090L849 1080L830 1060L812 1035L797 1014L778 1010L752 1013L691 1022L590 1037L529 1041L500 1035L495 1033L496 1024L499 1010"/><path d="M-119 1049L-109 1066"/><path d="M-80 1196L-138 1205"/><path d="M-35 1131L-36 1135L-24 1175"/><path d="M-138 1237L-138 1205L-151 1128"/><path d="M-3 1122L-12 1125L-35 1131L-52 1083"/><path d="M54 809L165 712L171 714L202 731"/><path d="M38 792L54 809L16 931L-35 993L76 1045"/><path d="M758 1178L846 1167L870 1174L878 1185L886 1225"/><path d="M894 1346L903 1343L914 1334L919 1322L921 1308L918 1284L912 1239L906 1185"/><path d="M-109 1066L-92 1112L-80 1196L-75 1228L-94 1233L-108 1237L-105 1251L-91 1246L-94 1233"/><path d="M1213 956L1207 964L1180 997L1148 1038L1099 1110L1075 1164L1065 1170L1030 1175L966 1169L929 1170L914 1175L906 1185"/><path d="M606 -396L592 -413L558 -454L516 -503"/><path d="M644 -425L631 -440L621 -445L605 -432L606 -425L592 -413"/><path d="M1716 -229L1787 -46L1813 13L1817 30L1812 66L1813 82L1860 136"/><path d="M1228 -350L1214 -340L1194 -317L1132 -309L1109 -338"/><path d="M-305 339L-290 361L-286 366L-255 407L-246 467L-236 510L-103 632L-36 705L-26 725L38 792"/><path d="M655 -393L665 -393"/><path d="M489 -286L497 -275L499 -273L510 -260"/><path d="M258 -105L269 -90L348 11L393 88"/><path d="M367 -190L376 -178L379 -175L380 -173L388 -162"/><path d="M1228 -350L1198 -292L1124 -138L1101 -90L1042 37L1049 47L1071 61L1084 69L1089 80L1077 112L1077 129L1079 137L1226 207L1229 221L1168 349L1116 452L1107 507"/><path d="M526 -335L516 -338L508 -344L500 -357L488 -352"/><path d="M1252 -300L1236 -324L1228 -350"/><path d="M1288 835L1288 837L1287 838"/><path d="M1287 838L1213 956"/><path d="M780 -488L775 -482L753 -462L775 -431L774 -395L772 -386L755 -377L744 -372L743 -357L747 -346L761 -334L775 -332L790 -339L802 -347L808 -358L826 -440"/><path d="M766 -501L769 -498L780 -488L826 -440L921 -345L966 -290L1022 -221L1070 -151"/><path d="M1042 37L1020 82L970 190L884 374L876 397L910 413"/><path d="M1037 -89L1040 -44L987 -1"/><path d="M301 710L293 701L267 658L261 678L268 801L241 907L225 1006L195 1137L199 1206"/><path d="M932 -604L945 -594L1059 -495L1095 -464L1191 -389L1228 -350"/><path d="M393 88L402 94L460 62L520 44L581 22"/><path d="M581 22L647 -25L712 -35"/><path d="M965 802L933 842L922 923L915 947L913 957"/><path d="M1070 -151L1071 -127L1060 -106L1037 -89L962 -30"/><path d="M26 279L-23 285"/><path d="M130 25L128 23"/><path d="M337 338L322 317L274 249L268 241L235 203L146 86L119 37L116 33L104 16"/><path d="M116 33L128 23"/><path d="M477 -346L472 -344L479 -313L480 -300"/><path d="M488 -352L477 -346"/><path d="M509 -301L516 -291L550 -241"/><path d="M214 419L277 367L276 354L322 317"/><path d="M184 381L214 419L221 429"/><path d="M91 320L117 352L115 369L130 387L148 409L184 381L202 367L232 344L236 323L253 307L233 282L274 249"/><path d="M399 582L411 589L428 598L475 730L459 800L451 844L541 861L515 943L499 1010"/><path d="M1359 1078L1391 1155"/></g><g class="m-major-c"><path d="M-1123 986L-1089 957L-1067 938L-1004 886L-542 525L-453 455L-440 445L-403 416L-356 380L-305 339L-271 309L-214 265L-145 211L-108 183L104 16L258 -105L367 -190L433 -242L463 -265"/><path d="M322 -174L250 -117L93 4L-112 164L-154 196L-281 297L-293 307"/><path d="M480 -300L473 -293L453 -277L403 -238L346 -193L322 -174"/><path d="M526 -335L480 -300"/><path d="M815 -562L773 -528L727 -490L644 -425L606 -396L536 -343L526 -335"/><path d="M545 -330L598 -369L646 -406L681 -433"/><path d="M463 -265L489 -286L509 -301L515 -306L545 -330"/></g><g class="m-major"><path pathLength="1" d="M-1123 986L-1089 957L-1067 938L-1004 886L-542 525L-453 455L-440 445L-403 416L-356 380L-305 339L-271 309L-214 265L-145 211L-108 183L104 16L258 -105L367 -190L433 -242L463 -265"/><path pathLength="1" d="M322 -174L250 -117L93 4L-112 164L-154 196L-281 297L-293 307"/><path pathLength="1" d="M480 -300L473 -293L453 -277L403 -238L346 -193L322 -174"/><path pathLength="1" d="M526 -335L480 -300"/><path pathLength="1" d="M815 -562L773 -528L727 -490L644 -425L606 -396L536 -343L526 -335"/><path pathLength="1" d="M545 -330L598 -369L646 -406L681 -433"/><path pathLength="1" d="M463 -265L489 -286L509 -301L515 -306L545 -330"/></g>
+<g class="m-b"><path d="M-32 1137L-22 1175L-5 1171L-16 1133L-32 1137Z"/><path d="M462 -368L477 -346L483 -338L481 -337L483 -333L483 -322L492 -321L493 -335L494 -335L491 -341L494 -343L488 -352L475 -371L472 -371L468 -373L462 -368Z"/><path d="M576 -438L592 -418L601 -425L597 -430L605 -436L623 -450L592 -490L576 -477L584 -467L589 -471L600 -457L576 -438Z"/><path d="M659 -403L671 -388L676 -392L690 -376L712 -395L686 -425L661 -405L659 -403Z"/><path d="M906 -422L935 -388L923 -377L894 -411L906 -422Z"/><path d="M850 -96L846 -102L834 -93L849 -73L869 -88L871 -86L900 -107L897 -110L916 -125L901 -145L891 -138L896 -131L850 -96Z"/><path d="M74 291L63 277L119 234L130 249L74 291Z"/><path d="M222 234L219 230L233 219L245 234L234 243L236 246L152 313L150 310L137 320L124 305L139 293L143 297L222 234Z"/><path d="M147 232L136 219L196 172L207 185L147 232Z"/><path d="M745 -106L734 -121L804 -174L815 -159L745 -106Z"/><path d="M700 -163L688 -177L763 -235L774 -221L700 -163Z"/><path d="M837 -176L825 -191L904 -252L916 -237L837 -176Z"/><path d="M633 -64L618 -53L606 -68L534 -13L491 -68L483 -62L435 -124L519 -188L523 -183L533 -190L554 -162L535 -147L554 -123L575 -139L633 -64Z"/><path d="M828 1154L605 1183L605 1179L597 1180L594 1153L602 1151L600 1138L823 1109L828 1154Z"/><path d="M556 1151L573 1150L577 1221L560 1222L556 1151Z"/><path d="M851 1219L851 1216L844 1217L844 1207L851 1207L849 1192L868 1190L871 1217L851 1219Z"/><path d="M522 -292L545 -307L645 -161L612 -139L582 -183L592 -190L522 -292Z"/><path d="M713 323L695 305L713 290L730 307L713 323Z"/><path d="M655 339L639 321L655 308L671 324L655 339Z"/><path d="M329 582L318 589L307 573L320 564L325 572L323 574L329 582Z"/><path d="M463 286L442 302L434 291L455 276L463 286Z"/><path d="M434 329L410 345L402 333L409 328L403 319L411 314L417 322L425 317L434 329Z"/><path d="M404 516L392 524L385 516L398 507L404 516Z"/><path d="M359 196L306 238L282 207L269 216L256 200L328 142L342 159L334 165L359 196Z"/><path d="M214 479L198 490L192 481L208 470L214 479Z"/><path d="M239 457L227 466L220 457L232 448L239 457Z"/><path d="M473 172L455 185L434 157L452 144L473 172Z"/><path d="M493 196L469 213L455 193L480 176L493 196Z"/><path d="M520 155L496 174L470 139L494 121L520 155Z"/><path d="M532 367L523 375L522 373L517 377L505 364L518 352L532 367Z"/><path d="M620 -26L566 13L550 -9L604 -49L620 -26Z"/><path d="M527 15L503 34L446 -40L430 -28L379 -93L420 -124L527 15Z"/><path d="M406 -148L375 -122L362 -137L394 -163L406 -148Z"/><path d="M626 -330L612 -320L604 -331L613 -336L616 -332L622 -336L626 -330Z"/><path d="M512 -219L476 -192L459 -215L467 -221L472 -214L490 -228L484 -235L494 -243L512 -219Z"/><path d="M1108 -272L1094 -260L1089 -267L1102 -278L1108 -272Z"/><path d="M473 23L465 11L472 7L480 19L473 23Z"/><path d="M662 98L651 106L608 49L618 41L662 98Z"/><path d="M484 -235L472 -251L493 -268L506 -252L494 -243L484 -235Z"/><path d="M636 144L611 162L616 169L581 195L538 137L531 142L519 127L526 122L514 106L548 80L554 88L580 68L636 144Z"/><path d="M694 -101L666 -78L624 -130L652 -152L694 -101Z"/><path d="M733 96L700 120L615 3L646 -19L659 -1L676 -14L722 49L707 60L733 96Z"/><path d="M597 -309L584 -299L577 -309L585 -315L588 -311L593 -314L597 -309Z"/><path d="M714 -262L705 -252L682 -272L691 -282L714 -262Z"/><path d="M802 41L763 72L704 -5L744 -36L802 41Z"/><path d="M651 -364L630 -348L623 -357L644 -374L651 -364Z"/><path d="M666 -208L654 -199L625 -237L636 -245L666 -208Z"/><path d="M481 34L474 38L467 28L473 23L481 34Z"/><path d="M477 92L429 120L417 98L464 70L477 92Z"/><path d="M751 -297L745 -290L719 -313L725 -320L751 -297Z"/><path d="M427 62L421 66L415 56L421 52L427 62Z"/><path d="M403 37L397 41L392 34L398 29L403 37Z"/><path d="M520 394L513 401L507 395L515 388L520 394Z"/><path d="M446 569L439 576L435 571L442 565L446 569Z"/><path d="M768 425L749 442L719 409L738 392L768 425Z"/><path d="M303 -107L297 -101L292 -106L299 -112L303 -107Z"/><path d="M485 264L471 274L465 267L479 257L485 264Z"/><path d="M527 -422L515 -413L508 -423L521 -432L527 -422Z"/><path d="M553 214L540 223L532 213L536 210L533 205L542 199L553 214Z"/><path d="M496 404L485 417L474 407L485 395L496 404Z"/><path d="M285 597L277 603L271 594L279 588L285 597Z"/><path d="M203 30L148 63L143 56L182 34L173 20L151 35L138 18L159 2L163 8L175 -1L203 30Z"/><path d="M664 398L646 414L634 400L651 384L664 398Z"/><path d="M287 417L276 425L271 417L282 409L287 417Z"/><path d="M633 427L578 477L566 464L622 415L633 427Z"/><path d="M763 495L754 504L726 474L718 482L658 416L675 401L705 434L708 431L720 444L728 438L746 458L736 467L763 495Z"/><path d="M473 431L463 444L452 435L462 423L473 431Z"/><path d="M317 395L308 402L315 411L309 416L295 398L311 386L317 395Z"/><path d="M705 673L645 802L631 795L690 666L705 673Z"/><path d="M263 436L250 445L245 437L258 428L263 436Z"/><path d="M819 445L770 489L759 477L808 433L819 445Z"/><path d="M520 256L511 263L501 251L511 244L520 256Z"/><path d="M398 144L366 168L357 156L389 132L398 144Z"/><path d="M512 -407L497 -394L481 -413L489 -420L494 -414L500 -420L512 -407Z"/><path d="M241 -34L209 -10L201 -21L233 -45L241 -34Z"/><path d="M313 103L292 118L285 108L306 93L313 103Z"/><path d="M-8 161L-29 177L-36 167L-16 152L-8 161Z"/><path d="M365 353L363 355L366 360L360 365L352 355L361 348L365 353Z"/><path d="M621 218L605 231L597 221L613 208L621 218Z"/><path d="M65 102L46 118L38 109L58 93L65 102Z"/><path d="M-48 191L-64 204L-71 196L-54 183L-48 191Z"/><path d="M526 521L502 541L508 549L482 571L465 551L515 508L526 521Z"/><path d="M383 126L352 150L344 139L375 115L383 126Z"/><path d="M358 -40L347 -32L339 -44L325 -33L317 -44L322 -48L319 -52L328 -58L330 -55L339 -61L344 -53L347 -55L358 -40Z"/><path d="M360 564L347 574L342 569L339 571L331 562L343 552L348 558L352 555L360 564Z"/><path d="M111 72L79 95L70 82L101 59L111 72Z"/><path d="M671 496L640 522L626 506L657 479L671 496Z"/><path d="M28 133L6 150L-1 140L21 124L28 133Z"/><path d="M644 579L632 590L600 554L580 571L568 558L600 530L644 579Z"/><path d="M681 524L660 541L651 530L671 513L681 524Z"/><path d="M188 505L180 511L170 498L178 491L188 505Z"/><path d="M609 510L561 552L547 537L596 494L609 510Z"/><path d="M733 521L720 532L688 495L701 484L733 521Z"/><path d="M348 382L337 390L332 383L328 386L322 378L337 367L348 382Z"/><path d="M604 283L596 292L584 283L590 276L595 280L597 277L604 283Z"/><path d="M642 483L625 497L612 483L629 468L642 483Z"/><path d="M295 -99L291 -93L286 -96L290 -103L295 -99Z"/><path d="M607 313L594 326L587 318L600 306L607 313Z"/><path d="M454 454L443 468L435 462L446 448L454 454Z"/><path d="M313 -113L306 -109L302 -115L310 -120L313 -113Z"/><path d="M293 1274L300 1189L351 1194L343 1278L293 1274Z"/><path d="M-129 1225L-132 1209L-90 1202L-87 1218L-129 1225Z"/><path d="M-92 1092L-99 1076L-68 1064L-61 1079L-92 1092Z"/><path d="M231 1102L257 1109L250 1132L224 1125L231 1102Z"/><path d="M246 1201L255 1273L238 1275L229 1203L246 1201Z"/><path d="M-81 1158L-71 1155L-64 1181L-73 1184L-81 1158Z"/><path d="M239 1095L260 1101L269 1068L321 1083L326 1063L253 1043L239 1095Z"/><path d="M1641 1126L1561 1158L1541 1108L1621 1076L1641 1126Z"/><path d="M-123 -367L-113 -364L-116 -355L-126 -358L-123 -367Z"/><path d="M1565 485L1556 493L1547 483L1556 475L1565 485Z"/><path d="M1282 923L1276 920L1282 911L1287 914L1282 923Z"/><path d="M67 -222L65 -226L70 -230L73 -226L67 -222Z"/><path d="M-31 -108L-38 -103L-50 -117L-42 -122L-31 -108Z"/><path d="M-121 -97L-129 -87L-137 -93L-129 -103L-121 -97Z"/><path d="M242 -352L237 -358L248 -366L252 -360L242 -352Z"/><path d="M1172 -35L1135 -52L1221 -241L1237 -234L1233 -224L1254 -214L1172 -35Z"/><path d="M336 -426L330 -435L345 -447L352 -438L336 -426Z"/><path d="M1184 -29L1249 -171L1289 -153L1223 -11L1184 -29Z"/><path d="M806 -438L797 -360L785 -355L757 -345L750 -365L764 -371L779 -378L786 -431L764 -458L778 -470L806 -438Z"/><path d="M1180 -25L1198 -17L1194 -8L1177 -16L1180 -25Z"/><path d="M1012 535L1020 519L1073 544L1065 560L1012 535Z"/><path d="M1097 542L1104 526L1136 541L1129 557L1097 542Z"/><path d="M-101 1064L-96 1061L-94 1066L-95 1066L-93 1070L-99 1073L-102 1067L-100 1066L-101 1064Z"/><path d="M287 929L295 908L342 926L349 907L341 904L345 894L353 897L355 892L341 886L344 878L358 883L364 869L412 888L382 965L287 929Z"/><path d="M-97 1122L-126 1131L-119 1163L-94 1158L-88 1186L-129 1195L-143 1132L-138 1131L-152 1090L-142 1087L-140 1104L-117 1096L-124 1084L-115 1080L-103 1104L-97 1122Z"/><path d="M-53 1068L-50 1076L-57 1079L-60 1071L-53 1068Z"/><path d="M414 968L400 963L416 923L422 926L424 921L432 924L414 968Z"/><path d="M437 -25L442 -28L447 -21L443 -17L437 -25Z"/><path d="M708 -53L717 -41L722 -40L742 -56L728 -66L708 -53Z"/><path d="M-39 340L-26 329L-19 336L-15 333L12 364L8 367L35 399L22 411L-39 340Z"/><path d="M1052 156L1213 230L1082 516L933 447L940 432L928 426L1052 156Z"/><path d="M948 -261L968 -270L1005 -197L1000 -118L981 -116L984 -193L948 -261Z"/><path d="M1330 1051L1355 1041L1359 1050L1335 1061L1330 1051Z"/><path d="M1375 1109L1372 1103L1378 1101L1381 1107L1375 1109Z"/><path d="M1426 1114L1421 1104L1431 1099L1436 1109L1426 1114Z"/><path d="M1485 1099L1467 1054L1519 1036L1513 1019L1677 951L1705 1021L1515 1103L1510 1090L1485 1099Z"/><path d="M1329 1181L1324 1184L1319 1173L1324 1171L1329 1181Z"/><path d="M889 -349L881 -271L869 -266L842 -257L834 -276L848 -282L864 -288L868 -314L870 -342L849 -369L862 -380L889 -349Z"/><path d="M657 859L642 852L665 806L679 814L657 859Z"/><path d="M892 502L1064 584L1020 676L848 594L892 502Z"/><path d="M657 943L637 982L687 1007L707 968L657 943Z"/><path d="M842 619L1011 701L966 792L798 710L842 619Z"/><path d="M1069 626L981 807L1042 836L1130 655L1069 626Z"/><path d="M1117 85L1107 106L1160 131L1170 110L1117 85Z"/><path d="M1187 119L1177 140L1230 165L1240 144L1187 119Z"/><path d="M371 1052L372 1031L449 1035L448 1056L371 1052Z"/><path d="M454 872L503 881L493 941L444 932L454 872Z"/><path d="M458 837L467 784L505 790L504 796L556 804L552 828L498 819L494 843L458 837Z"/><path d="M512 1001L555 892L573 899L577 888L609 901L561 1020L512 1001Z"/><path d="M1323 105L1316 123L1324 127L1332 108L1323 105Z"/><path d="M213 384L224 376L245 358L256 349L246 337L258 328L280 310L262 288L253 276L266 265L302 310L301 311L302 312L299 315L302 317L259 352L270 365L226 401L213 384Z"/><path d="M368 685L315 830L400 861L407 840L424 847L440 805L425 800L456 717L368 685Z"/><path d="M386 1073L378 1232L453 1236L455 1204L508 1207L515 1080L386 1073Z"/><path d="M1703 -120L1713 -124L1717 -113L1707 -110L1703 -120Z"/><path d="M127 632L141 643L129 657L116 646L127 632Z"/><path d="M117 -275L126 -281L133 -272L124 -266L117 -275Z"/><path d="M1748 192L1759 182L1769 192L1758 202L1748 192Z"/><path d="M1507 527L1521 536L1513 547L1500 538L1507 527Z"/><path d="M-137 -292L-134 -307L-126 -306L-129 -291L-137 -292Z"/><path d="M1305 -306L1312 -304L1309 -295L1302 -297L1305 -306Z"/><path d="M122 1116L139 1122L130 1148L113 1142L122 1116Z"/><path d="M1557 367L1570 379L1559 391L1547 379L1557 367Z"/><path d="M1218 -409L1227 -422L1237 -415L1228 -402L1218 -409Z"/><path d="M1442 1009L1449 1026L1519 998L1512 981L1442 1009Z"/><path d="M-161 511L-71 413L-64 419L-68 424L-60 431L-147 525L-161 511Z"/><path d="M69 575L-17 673L-8 680L78 582L69 575Z"/><path d="M26 537L39 548L-47 644L-60 632L26 537Z"/><path d="M198 736L191 752L149 734L153 725L157 727L161 719L198 736Z"/><path d="M1718 319L1711 325L1720 335L1727 329L1718 319Z"/><path d="M1310 714L1316 704L1331 713L1325 723L1310 714Z"/><path d="M1059 88L1071 94L1067 101L1062 99L1060 102L1053 99L1059 88Z"/><path d="M-210 470L-195 484L-101 378L-117 365L-210 470Z"/><path d="M47 556L61 569L-26 664L-40 652L47 556Z"/><path d="M-220 452L-123 346L-117 352L-214 458L-220 452Z"/><path d="M-97 394L-83 407L-169 500L-183 487L-97 394Z"/><path d="M157 696L163 704L52 801L45 793L157 696Z"/><path d="M-139 915L-130 927L-138 932L-147 921L-139 915Z"/><path d="M1353 -143L1366 -143L1366 -129L1353 -129L1353 -143Z"/></g><g class="m-me"><path d="M823 408L805 423L766 378L784 363L823 408Z"/></g>
+<g class="m-lbl"><path id="rl0" d="M-1123 986L-1089 957L-1067 938L-1004 886L-542 525L-453 455L-440 445L-403 416L-356 380L-305 339L-271 309L-214 265L-145 211L-108 183L104 16L258 -105L367 -190L433 -242L463 -265" fill="none"/><text><textPath href="#rl0" startOffset="50%" text-anchor="middle">Фряновское ш.</textPath></text><path id="rl1" d="M137 495L221 429L337 338L479 225" fill="none"/><text><textPath href="#rl1" startOffset="50%" text-anchor="middle">ул. Механизаторов</textPath></text><path id="rl2" d="M-108 183L-103 190L-99 194L-39 267L-23 285L39 366L60 394L137 495L188 566L240 633L257 652L267 658L282 661L302 657L373 603L399 582L447 546L575 435L702 325" fill="none"/><text><textPath href="#rl2" startOffset="50%" text-anchor="middle">ул. Мелиораторов</textPath></text></g>
+<g class="m-pin" transform="translate(800 396)"><g class="m-drop"><circle class="m-r" r="22"/><circle class="m-r m-r2" r="22"/><circle class="m-dot" r="20"/><circle r="7" fill="#fff"/></g></g>
+<g transform="translate(844 332)"><g class="m-tag"><rect width="380" height="100" rx="20"/><text x="28" y="44" class="t1">Свет Наука</text><text x="28" y="78" class="t2">ул. Мелиораторов, 21С1</text></g></g>
+</svg>
+        <a class="mc-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+        <div class="mc-top"><span class="mc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span class="mc-live" id="mcLive"><i></i>Открыто</span></div>
+        <div class="mc-bot">
+          <small class="mc-k">Адрес</small>
+          <b class="mc-addr">ул. Мелиораторов, 21С1</b>
+          <span class="mc-sub">Щёлково · ежедневно 10:00–19:00</span>
+          <div class="mc-btns"><a class="btn acc" href="https://yandex.ru/maps/?rtext=~55.934178%2C38.033894&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a><button class="btn gh" type="button" id="mapBtn">Показать карту</button></div>
+        </div>
+      </div>
+      <div class="ct-list">
+        <a class="ct" href="#book" data-book data-ch-direct="tg" data-rv><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5zM9.6 14.6l-.4 4.1-1.4-4.6 10.6-6.7-8.8 7.2z"/></svg></i><span><b>Telegram или WhatsApp</b><small>написать мастеру, текст заявки уже готов</small></span><em>→</em></a>
+        <a class="ct" href="tel:+79264621002" data-rv><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i><span><b>+7 (926) 462-10-02</b><small>позвонить, ежедневно 10–19</small></span><em>→</em></a>
+        <a class="ct" href="https://vk.ru/svetnauka" target="_blank" rel="noopener" data-rv><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 18c-6 0-9.5-4.1-9.6-11h3c.1 5.1 2.4 7.2 4.1 7.7V7h2.9v4.4c1.7-.2 3.4-2.2 4-4.4h2.8a8.4 8.4 0 0 1-3.8 5.5 8.8 8.8 0 0 1 4.5 5.5h-3.1a5.5 5.5 0 0 0-4.4-4v4h-.4z"/></svg></i><span><b>ВКонтакте</b><small>работы и новости</small></span><em>→</em></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. ФИНАЛ -->
+<section class="final" id="final">
+  <div class="wrap">
+    <div class="num" data-rv>Ежедневно 10:00–19:00</div>
+    <h2 data-rv>Запись <em>в мастерскую</em></h2>
+    <p class="sub" data-rv>Напишите марку машины и что не нравится в свете. Пришлите фото фары, назовём цену.</p>
+    <div class="btns" data-rv>
+      <a class="btn glow big" href="#book" data-book><span>Записаться</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn glow ic" href="tel:+79264621002" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+    </div>
+    <p class="fphone">или позвоните: <a href="tel:+79264621002">+7 (926) 462-10-02</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Свет Наука, мастерская автосвета · Щёлково, ул. Мелиораторов, 21С1</span>
+    <nav><a href="https://t.me/svetnauka" target="_blank" rel="noopener">Telegram-канал</a><a href="https://vk.ru/svetnauka" target="_blank" rel="noopener">ВКонтакте</a><a href="tel:+79264621002">+7 (926) 462-10-02</a></nav>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn acc" href="#book" data-book>Записаться</a><a class="btn gh" href="tel:+79264621002" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></div>
+
+<!-- ЛАЙТБОКС -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Фото"><img id="lbImg" alt=""><button class="x" type="button" aria-label="Закрыть">×</button><button class="pv" type="button" aria-label="Назад">‹</button><button class="nx" type="button" aria-label="Вперёд">›</button></div>
+
+<!-- ОКНО ЗАПИСИ -->
+<div class="bk" id="bk" aria-hidden="true">
+  <div class="bk-bg" data-close></div>
+  <div class="bk-card" role="dialog" aria-modal="true" aria-labelledby="bkT">
+    <div class="bk-in">
+      <button class="bk-x" type="button" data-close aria-label="Закрыть">×</button>
+      <span class="bk-grab" aria-hidden="true"></span>
+      <small class="bk-k">Запись</small>
+      <h3 id="bkT">Куда вам удобнее написать?</h3>
+      <p class="bk-sub" id="bkS"></p>
+      <div class="bk-msg"><small>Сообщение</small><span id="bkM"></span></div>
+      <div class="bk-list">
+        <a class="bk-o main" data-ch="tg" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5zM9.6 14.6l-.4 4.1-1.4-4.6 10.6-6.7-8.8 7.2z"/></svg></i><span><b>Telegram</b><small>Чат с мастером, текст уже готов</small></span><em>→</em></a>
+        <a class="bk-o" data-ch="wa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></i><span><b>WhatsApp</b><small>Чат с мастером, текст уже готов</small></span><em>→</em></a>
+        <a class="bk-o" data-ch="call"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i><span><b>Позвонить</b><small id="bkPh"></small></span><em>→</em></a>
+      </div>
+      <p class="bk-note" id="bkN" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ===================== НАСТРОЙКИ ===================== */
+/* tg: личный телеграм мастера для заявок (@Svetnauka это КАНАЛ, в него не написать). wa: номер WhatsApp без + */
+const BOOK={tg:'ArtemDark',wa:'79264621002',channel:'svetnauka',phone:'+79264621002',phoneText:'+7 (926) 462-10-02',hours:'Ежедневно 10:00–19:00'};
+const DEF='Здравствуйте, я с сайта. Хочу записаться. Машина: ';
+/* ЦЕНЫ от владельца 20.11. Где цены нет (ремонт, стекло, евросвет) = «по фото». */
+/* Калькулятор: тип фар меняет главную услугу (первая кнопка). 0 = цена по фото, в сумму не входит */
+const FTYPE=[ // [тип фар, главная услуга для него, цена от (от владельца 20.11: установка линз от 38 000)]
+  ['Галоген','Би-лед линзы',38000],['Ксенон','Ксенон на LED',38000],['Штатный LED','Улучшение LED',38000]];
+const CALC=[ // [ключ, название, цена за пару]; ключ main = главная услуга по типу фар
+  ['main','',0],['pol','Полировка фар',3000],['bron','Бронеплёнка',8000],['rep','Ремонт фар',0]];
+/* Прайс: [название, цена (0 = по фото), подпись к цене, вкладка, пояснение] */
+const SVC=[
+  ['Би-лед линзы',38000,'за пару','Свет','Линзы в штатные фары: яркий белый свет и чёткая граница.'],
+  ['Ксенон на LED',38000,'за пару','Свет','Замена уставшего штатного ксенона на LED-модули.'],
+  ['Улучшение штатного LED',38000,'за пару','Свет','Заводского LED не хватает? Подберём линзы, чтобы светило ярче.'],
+  ['Евросвет',0,'','Свет','Перевод праворульных фар на европейский свет.'],
+  ['Замена стекла фары',0,'','Фары','Меняем только стекло, пропаиваем трещины и сколы.'],
+  ['Ремонт и герметизация',0,'','Фары','Фара потеет, мигает или не горит. Находим причину и чиним.'],
+  ['Полировка фар',3000,'за пару','Фары','Убираем муть и желтизну, фары снова прозрачные.'],
+  ['Бронеплёнка',8000,'за пару','Фары','Полиуретановая плёнка защищает фары от сколов и реагентов.']];
+const HIT='Би-лед линзы';
+/* Галерея: только чистые фото результата (без людей и мусора) */
+const GAL=['001','006','007','010','011','013','024','047','048','055','114','036','061','118','033','064','018','005','045','023'];
+/* ===================================================== */
+
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\s|,/g,' ');
+
+/* ===== Окно записи ===== */
+const bk=document.getElementById('bk'),bkN=document.getElementById('bkN'),bkS=document.getElementById('bkS'),bkM=document.getElementById('bkM');
+let bkFrom=null,bkMsg=DEF,calcMsg=DEF;
+function openBk(msg,from,sub){bkMsg=msg||DEF;bkFrom=from;bkN.textContent='';bkM.textContent=bkMsg+'…';
+  bkS.textContent=(sub||'Подскажем по цене и подберём время.')+' '+BOOK.hours+'.';
+  bk.querySelector('[data-ch=tg]').href='https://t.me/'+BOOK.tg+'?text='+encodeURIComponent(bkMsg);
+  bk.querySelector('[data-ch=wa]').href='https://wa.me/'+BOOK.wa+'?text='+encodeURIComponent(bkMsg);
+  bk.querySelector('[data-ch=call]').href='tel:'+BOOK.phone;
+  document.getElementById('bkPh').textContent=BOOK.phoneText;
+  bk.setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');requestAnimationFrame(()=>bk.classList.add('on'));
+  setTimeout(()=>bk.querySelector('.bk-o').focus({preventScroll:true}),350)}
+function closeBk(){bk.classList.remove('on');bk.setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock');bkFrom&&bkFrom.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-book]');if(!a)return;e.preventDefault();openBk(a.hasAttribute('data-calc')?calcMsg:(a.dataset.msg||DEF),a,a.dataset.sub)});
+bk.querySelectorAll('[data-close]').forEach(x=>x.onclick=closeBk);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&bk.classList.contains('on'))closeBk()});
+/* текст по ссылке подставляется в новых версиях Telegram; на всякий случай копируем его */
+bk.querySelector('[data-ch=tg]').addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText(bkMsg).then(()=>bkN.textContent='Текст скопирован. Если чат открылся пустым, вставьте его',()=>{})});
+
+/* ===== Калькулятор первого экрана ===== */
+const ft=document.getElementById('ftype'),fc=document.getElementById('fchips'),ftot=document.getElementById('ftot');
+const fnote=document.getElementById('fnote');
+let ftype=1,sel=new Set(['main']); // по умолчанию только линзы: от 38 000
+FTYPE.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t[0];b.setAttribute('role','radio');b.onclick=()=>{ftype=i;drawCalc()};ft.appendChild(b)});
+CALC.forEach(([k])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);drawCalc()};fc.appendChild(b)});
+function drawCalc(){const T=FTYPE[ftype];
+  [...ft.children].forEach((b,i)=>{b.classList.toggle('on',i===ftype);b.setAttribute('aria-checked',i===ftype)});
+  const rows=CALC.map(c=>c[0]==='main'?['main',T[1],T[2]]:c);
+  [...fc.children].forEach((b,i)=>{const on=sel.has(rows[i][0]);b.textContent=rows[i][1];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const list=rows.filter(c=>sel.has(c[0])),sum=list.reduce((s,c)=>s+c[2],0),byPhoto=list.filter(c=>!c[2]);
+  const lc=s=>s[0].toLowerCase()+s.slice(1);
+  ftot.innerHTML=!list.length?'Выберите услугу':sum?'от '+fmt(sum)+' ₽'+(byPhoto.length?'<i>+ '+byPhoto.map(c=>lc(c[1])).join(', ')+' по фото</i>':''):'По фото';
+  fnote.textContent=!list.length?'можно выбрать несколько':sum?'цена от, за пару фар. Точную назовём по фото':'цену назовём по фото фары';
+  calcMsg=list.length?`Здравствуйте, я с сайта. Фары сейчас: ${lc(T[0])}. Хочу узнать цену: ${list.map(c=>lc(c[1])).join(', ')}.${sum?` На сайте от ${fmt(sum)} ₽${byPhoto.length?' плюс '+byPhoto.map(c=>lc(c[1])).join(', ')+' по фото':''}.`:''} Машина: `:DEF}
+drawCalc();
+
+/* ===== Прайс: вкладки ===== */
+const GR=[...new Set(SVC.map(s=>s[3]))],pl=document.getElementById('plist'),pt=document.getElementById('ptabs'),pind=pt.querySelector('i');let gr;
+function moveInd(){const b=pt.querySelector('button.on');if(b){pind.style.width=b.offsetWidth+'px';pind.style.transform=`translateX(${b.offsetLeft-4}px)`}}
+function card(s,i){const hit=s[0]===HIT,p=s[1];
+  return `<div class="pc${hit?' hit':''}" style="--i:${i}"><div class="pc-top"><b>${s[0]}</b>${hit?'<span class="pc-badge">Чаще всего</span>':''}</div><p>${s[4]}</p>`+
+  (p?`<div class="pc-price"><small>от</small><strong>${fmt(p)} ₽</strong></div><div class="pc-o">${s[2]}</div><a class="btn ${hit?'acc':'gh'}" href="#book" data-book data-msg="Здравствуйте, я с сайта. Хочу узнать цену: ${s[0].toLowerCase()}. Машина: ">Узнать точную цену</a>`
+    :`<div class="pc-price"><strong>По фото</strong></div><div class="pc-o">назовём цену в чате</div><a class="btn gh" href="#book" data-book data-msg="Здравствуйте, я с сайта. Пришлю фото фар, подскажите цену. Услуга: ${s[0].toLowerCase()}. Машина: " data-sub="Пришлите фото фары в чат, назовём цену.">Прислать фото</a>`)+'</div>'}
+function showGr(g,anim){gr=g;[...pt.querySelectorAll('button')].forEach(b=>{const on=b.textContent===g;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});moveInd();
+  const draw=()=>{pl.innerHTML=SVC.filter(s=>s[3]===g).map(card).join('');pl.classList.remove('out')};
+  if(anim){pl.classList.add('out');setTimeout(draw,200)}else draw()}
+GR.forEach(g=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=g;b.onclick=()=>{if(g!==gr)showGr(g,true)};pt.appendChild(b)});
+showGr(GR[0]);addEventListener('resize',moveInd);document.fonts&&document.fonts.ready.then(moveInd);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){pl.classList.add('seen');o.disconnect()}}),{rootMargin:'0px 0px -12% 0px'}).observe(pl);
+
+/* ===== Галерея + лайтбокс ===== */
+const gal=document.getElementById('gal'),SHOW=matchMedia('(max-width:640px)').matches?8:12;
+gal.innerHTML=GAL.map((n,i)=>`<button type="button" data-lb="img/p${n}.jpg" class="${i>=SHOW?'hide':''}" aria-label="Открыть фото"><img src="img/p${n}.jpg" alt="Фара после работы" loading="lazy"></button>`).join('');
+const gm=document.getElementById('galMore');gm.onclick=()=>{gal.querySelectorAll('.hide').forEach(b=>b.classList.remove('hide'));gm.parentElement.remove()};
+const lb=document.getElementById('lb'),lbI=document.getElementById('lbImg');let lbList=[],lbIdx=0,lbFrom=null;
+function lbShow(){lbI.src=lbList[lbIdx]}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lb]');if(!t)return;
+  const scope=t.closest('#gal')||t.closest('.ba')||t.closest('.night')||t.closest('.thumbs');
+  lbList=[...(scope||document).querySelectorAll('[data-lb]')].map(x=>x.dataset.lb);lbIdx=lbList.indexOf(t.dataset.lb);lbFrom=t;lbShow();lb.classList.add('on');document.documentElement.classList.add('lock')});
+function lbClose(){lb.classList.remove('on');document.documentElement.classList.remove('lock');lbFrom&&lbFrom.focus&&lbFrom.focus({preventScroll:true})}
+lb.querySelector('.x').onclick=lbClose;lb.onclick=e=>{if(e.target===lb)lbClose()};
+lb.querySelector('.pv').onclick=()=>{lbIdx=(lbIdx-1+lbList.length)%lbList.length;lbShow()};
+lb.querySelector('.nx').onclick=()=>{lbIdx=(lbIdx+1)%lbList.length;lbShow()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lb.querySelector('.pv').click();if(e.key==='ArrowRight')lb.querySelector('.nx').click()});
+
+/* ===== Карта: статус по МСК, живая карта только по кнопке ===== */
+(()=>{const OPEN=10,CLOSE=19,h=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Moscow'})).getHours(),ml=document.getElementById('mcLive');
+ const op=h>=OPEN&&h<CLOSE;ml.classList.toggle('cl',!op);ml.lastChild.textContent=op?`Открыто до ${CLOSE}:00`:`Закрыто до ${OPEN}:00`})();
+document.getElementById('mapBtn').onclick=()=>{const m=document.getElementById('map');if(!m.querySelector('iframe')){const f=document.createElement('iframe');f.className='mc-map';f.title='Карта';f.src='https://yandex.ru/map-widget/v1/?oid=98478747405&z=16';m.appendChild(f)}m.classList.add('live-map')};
+
+/* ===== Фон-шейдер и нижняя панель: после первого экрана ===== */
+(()=>{const h=document.getElementById('hero'),mb=document.getElementById('mbar');new IntersectionObserver(([e])=>{const gone=!e.isIntersecting||e.intersectionRatio<.35;document.documentElement.classList.toggle('shade-on',gone);mb.classList.toggle('on',!e.isIntersecting||e.intersectionRatio<.6)},{threshold:[0,.35,.6]}).observe(h)})();
+
+/* ===== Появление + лесенка ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-rv]').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.hasAttribute('data-rv'));const i=sib.indexOf(el);if(i>0)el.style.setProperty('--dl',(i%3)*.09+'s');io.observe(el)});
+
+/* ===== Пауза бесконечных анимаций за экраном ===== */
+const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));
+document.querySelectorAll('.hero,.final,#map').forEach(el=>po.observe(el));
+</script>
+</body>
+</html>
