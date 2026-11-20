@@ -443,6 +443,7 @@ html:not(.shade-on) .shd i{animation-play-state:paused}
 </style>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114414341" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <div class="shd" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="grn"></span></div>
 
 <header class="top">
@@ -716,6 +717,8 @@ document.documentElement.classList.add('js');
 
 /* ===================== НАСТРОЙКИ ===================== */
 /* tg: личный телеграм мастера для заявок (@Svetnauka это КАНАЛ, в него не написать). wa: номер WhatsApp без + */
+/* YM: номер счётчика Яндекс Метрики. 0 = метрика выключена */
+const YM=114414341;
 const BOOK={tg:'ArtemDark',wa:'79264621002',channel:'svetnauka',phone:'+79264621002',phoneText:'+7 (926) 462-10-02',hours:'Ежедневно 10:00–19:00'};
 const DEF='Здравствуйте, я с сайта. Хочу записаться. Машина: ';
 /* ЦЕНЫ от владельца 20.11. Где цены нет (ремонт, стекло, евросвет) = «по фото». */
@@ -744,7 +747,7 @@ const fmt=n=>n.toLocaleString('ru-RU').replace(/\s|,/g,' ');
 /* ===== Окно записи ===== */
 const bk=document.getElementById('bk'),bkN=document.getElementById('bkN'),bkS=document.getElementById('bkS'),bkM=document.getElementById('bkM');
 let bkFrom=null,bkMsg=DEF,calcMsg=DEF;
-function openBk(msg,from,sub){bkMsg=msg||DEF;bkFrom=from;bkN.textContent='';bkM.textContent=bkMsg+'…';
+function openBk(msg,from,sub){goal('book_open');bkMsg=msg||DEF;bkFrom=from;bkN.textContent='';bkM.textContent=bkMsg+'…';
   bkS.textContent=(sub||'Подскажем по цене и подберём время.')+' '+BOOK.hours+'.';
   bk.querySelector('[data-ch=tg]').href='https://t.me/'+BOOK.tg+'?text='+encodeURIComponent(bkMsg);
   bk.querySelector('[data-ch=wa]').href='https://wa.me/'+BOOK.wa+'?text='+encodeURIComponent(bkMsg);
@@ -816,6 +819,20 @@ document.getElementById('mapBtn').onclick=()=>{const m=document.getElementById('
 /* ===== Появление + лесенка ===== */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('[data-rv]').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.hasAttribute('data-rv'));const i=sib.indexOf(el);if(i>0)el.style.setProperty('--dl',(i%3)*.09+'s');io.observe(el)});
+
+/* ===== Яндекс Метрика + цели (заявки) =====
+   Цели (создать в Метрике: тип «JavaScript-событие», идентификатор как ниже):
+   lead_tg / lead_wa / lead_call = нажали Telegram / WhatsApp / звонок = ЗАЯВКА
+   book_open = открыли окно записи, calc_use = трогали калькулятор */
+function goal(n){try{YM&&window.ym&&ym(YM,'reachGoal',n)}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+  const ch=a.dataset.ch;if(ch==='tg')goal('lead_tg');else if(ch==='wa')goal('lead_wa');else if(ch==='call'||a.getAttribute('href').startsWith('tel:'))goal('lead_call')});
+(()=>{let used=false;document.getElementById('calc').addEventListener('click',e=>{if(!used&&e.target.closest('button')){used=true;goal('calc_use')}})})();
+if(YM)addEventListener('load',()=>setTimeout(()=>{
+  /* код счётчика из Метрики (20.11.2026) */
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id='+YM,'ym');
+  ym(YM,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+},300));
 
 /* ===== Пауза бесконечных анимаций за экраном ===== */
 const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));
